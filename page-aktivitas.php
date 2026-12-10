@@ -107,13 +107,16 @@ $activities = array(
 
 <main id="primary" class="fc-activities-page">
 	<!-- Hero -->
-	<section class="fc-page-hero">
+	<section class="fc-page-hero" style="background-image: url('<?php echo esc_url( FC_THEME_URI . '/assets/images/pelatihan-k3-2.jpg' ); ?>');">
 		<div class="fc-container">
 			<div class="fc-page-hero__inner">
-				<span class="fc-page-hero__eyebrow"><?php esc_html_e( 'Aktivitas & Galeri', 'fresh-consultant' ); ?></span>
-				<h1 class="fc-page-hero__title">
-					<?php esc_html_e( 'Dokumentasi Pelatihan, Praktik Lapangan & In-House Training', 'fresh-consultant' ); ?>
-				</h1>
+				<p class="fc-page-hero__eyebrow"><?php esc_html_e( 'Aktivitas & Galeri', 'fresh-consultant' ); ?></p>
+				<div class="fc-page-hero__heading-wrap">
+					<span class="fc-page-hero__accent" aria-hidden="true"></span>
+					<h1 class="fc-page-hero__title">
+						<?php esc_html_e( 'Dokumentasi Pelatihan, Praktik Lapangan & In-House Training', 'fresh-consultant' ); ?>
+					</h1>
+				</div>
 				<p class="fc-page-hero__desc">
 					<?php esc_html_e( 'Lihat berbagai kegiatan pembinaan K3, workshop sertifikasi, serta sesi in-house training yang telah kami selenggarakan bersama mitra perusahaan di seluruh Indonesia.', 'fresh-consultant' ); ?>
 				</p>

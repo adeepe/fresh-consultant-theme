@@ -20,13 +20,16 @@ $registration_url = fc_get_registration_page_url();
 
 <main id="primary" class="fc-about-page">
 	<!-- Hero -->
-	<section class="fc-page-hero">
+	<section class="fc-page-hero" style="background-image: url('<?php echo esc_url( FC_THEME_URI . '/assets/images/pelatihan-k3-1.jpg' ); ?>');">
 		<div class="fc-container">
 			<div class="fc-page-hero__inner">
-				<span class="fc-page-hero__eyebrow"><?php esc_html_e( 'Tentang Kami', 'fresh-consultant' ); ?></span>
-				<h1 class="fc-page-hero__title">
-					<?php esc_html_e( 'Mitra Strategis Pembinaan K3 & Pengembangan Kompetensi Profesional', 'fresh-consultant' ); ?>
-				</h1>
+				<p class="fc-page-hero__eyebrow"><?php esc_html_e( 'Tentang Kami', 'fresh-consultant' ); ?></p>
+				<div class="fc-page-hero__heading-wrap">
+					<span class="fc-page-hero__accent" aria-hidden="true"></span>
+					<h1 class="fc-page-hero__title">
+						<?php esc_html_e( 'Mitra Strategis Pembinaan K3 & Pengembangan Kompetensi Profesional', 'fresh-consultant' ); ?>
+					</h1>
+				</div>
 				<p class="fc-page-hero__desc">
 					<?php esc_html_e( 'PT Fresh Galang Mandiri (Fresh Consultant) menghadirkan program pelatihan sertifikasi resmi, workshop teknis, dan pendampingan sistem manajemen ISO bagi perusahaan di seluruh Indonesia.', 'fresh-consultant' ); ?>
 				</p>

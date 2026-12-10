@@ -107,13 +107,16 @@ $articles = array(
 
 <main id="primary" class="fc-articles-page">
 	<!-- Hero -->
-	<section class="fc-page-hero">
+	<section class="fc-page-hero" style="background-image: url('<?php echo esc_url( FC_THEME_URI . '/assets/images/pelatihan-k3-3.jpg' ); ?>');">
 		<div class="fc-container">
 			<div class="fc-page-hero__inner">
-				<span class="fc-page-hero__eyebrow"><?php esc_html_e( 'Artikel & Edukasi', 'fresh-consultant' ); ?></span>
-				<h1 class="fc-page-hero__title">
-					<?php esc_html_e( 'Wawasan K3, Regulasi, dan Sistem Manajemen Industri', 'fresh-consultant' ); ?>
-				</h1>
+				<p class="fc-page-hero__eyebrow"><?php esc_html_e( 'Artikel & Edukasi', 'fresh-consultant' ); ?></p>
+				<div class="fc-page-hero__heading-wrap">
+					<span class="fc-page-hero__accent" aria-hidden="true"></span>
+					<h1 class="fc-page-hero__title">
+						<?php esc_html_e( 'Wawasan K3, Regulasi, dan Sistem Manajemen Industri', 'fresh-consultant' ); ?>
+					</h1>
+				</div>
 				<p class="fc-page-hero__desc">
 					<?php esc_html_e( 'Kumpulan artikel praktis dari tim instruktur dan konsultan Fresh Consultant untuk membantu perusahaan meningkatkan standar keselamatan dan produktivitas kerja.', 'fresh-consultant' ); ?>
 				</p>

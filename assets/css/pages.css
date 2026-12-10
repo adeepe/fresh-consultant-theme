@@ -4,60 +4,81 @@
  */
 
 /* ==========================================================================
-   SHARED PAGE HERO BANNER
+   SHARED PAGE HERO BANNER (Unified with Design 1.1 Archive Hero)
    ========================================================================== */
 .fc-page-hero {
-	background: linear-gradient(135deg, #031026 0%, #0d2b61 62%, #1652a8 100%);
-	color: #ffffff;
-	padding: 68px 0 64px;
 	position: relative;
+	min-height: 410px;
+	display: flex;
+	align-items: center;
+	background-color: var(--fc-navy);
+	background-size: cover;
+	background-position: center 26%;
+	color: #ffffff;
+	padding: 84px 0 88px;
 	overflow: hidden;
 }
 
-.fc-page-hero::after {
+.fc-page-hero::before {
 	content: "";
 	position: absolute;
-	right: -120px;
-	bottom: -140px;
-	width: 380px;
-	height: 380px;
-	border-radius: 50%;
-	border: 34px solid rgba(255, 255, 255, 0.06);
-	pointer-events: none;
+	inset: 0;
+	background: linear-gradient(
+		96deg,
+		rgba(3, 16, 38, 0.88) 0%,
+		rgba(7, 25, 58, 0.68) 54%,
+		rgba(3, 16, 38, 0.48) 100%
+	);
+	z-index: 1;
 }
 
 .fc-page-hero__inner {
 	position: relative;
 	z-index: 2;
-	max-width: 740px;
-	animation: fc-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+	max-width: 760px;
 }
 
 .fc-page-hero__eyebrow {
-	display: inline-flex;
-	align-items: center;
-	padding: 5px 14px;
-	border-radius: var(--fc-radius-pill);
-	background: rgba(255, 255, 255, 0.14);
-	color: #dbeafe;
-	font-size: 12.5px;
+	font-size: 14.5px;
 	font-weight: 600;
+	color: rgba(255, 255, 255, 0.92);
+	margin-bottom: 14px;
+	letter-spacing: 0.01em;
+	animation: fc-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fc-page-hero__heading-wrap {
+	display: flex;
+	align-items: stretch;
+	gap: 18px;
 	margin-bottom: 16px;
 }
 
+.fc-page-hero__accent {
+	width: 5px;
+	border-radius: 99px;
+	background-color: #1f64cc;
+	flex-shrink: 0;
+	transform-origin: top center;
+	animation: fc-accent-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
 .fc-page-hero__title {
-	font-size: clamp(28px, 3.4vw, 40px);
-	font-weight: 800;
-	line-height: 1.22;
+	font-size: clamp(28px, 3.6vw, 42px);
+	font-weight: 700;
+	line-height: 1.24;
 	letter-spacing: -0.02em;
 	color: #ffffff;
-	margin-bottom: 14px;
+	animation: fc-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
 }
 
 .fc-page-hero__desc {
-	font-size: 15.5px;
+	font-size: 15px;
 	line-height: 1.7;
-	color: rgba(255, 255, 255, 0.86);
+	color: rgba(255, 255, 255, 0.84);
+	max-width: 660px;
+	padding-left: 23px;
+	animation: fc-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
 
 /* ==========================================================================
@@ -643,7 +664,12 @@
 
 @media (max-width: 680px) {
 	.fc-page-hero {
-		padding: 48px 0 52px;
+		min-height: 320px;
+		padding: 64px 0 64px;
+	}
+
+	.fc-page-hero__desc {
+		padding-left: 0;
 	}
 
 	.fc-page-section {
