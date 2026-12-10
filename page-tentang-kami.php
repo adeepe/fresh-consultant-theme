@@ -34,9 +34,13 @@ $registration_url = fc_get_registration_page_url();
 					<?php esc_html_e( 'PT Fresh Galang Mandiri (Fresh Consultant) menghadirkan program pelatihan sertifikasi resmi, workshop teknis, dan pendampingan sistem manajemen ISO bagi perusahaan di seluruh Indonesia.', 'fresh-consultant' ); ?>
 				</p>
 			</div>
+		</div>
+	</section>
 
-			<!-- Impact Stats (Frosted Liquid Glass inside Hero — zero seam line) -->
-			<div class="fc-stats-grid fc-stats-grid--hero">
+	<!-- Impact Stats Strip (Consistent hero height + clean liquid glass cards, zero seam) -->
+	<section class="fc-stats-strip" aria-label="<?php esc_attr_e( 'Statistik Fresh Consultant', 'fresh-consultant' ); ?>">
+		<div class="fc-container">
+			<div class="fc-stats-grid">
 				<div class="fc-stat-card">
 					<div class="fc-stat-card__value">10+</div>
 					<div class="fc-stat-card__label"><?php esc_html_e( 'Tahun Pengalaman Industri', 'fresh-consultant' ); ?></div>

@@ -125,27 +125,21 @@
 /* ==========================================================================
    LIQUID GLASS CARDS & ELEVATED PANELS
    ========================================================================== */
-.fc-stats-grid--hero .fc-stat-card {
-	background: linear-gradient(
-		180deg,
-		rgba(255, 255, 255, 0.16) 0%,
-		rgba(255, 255, 255, 0.08) 100%
-	);
-	-webkit-backdrop-filter: blur(20px) saturate(180%);
-	backdrop-filter: blur(20px) saturate(180%);
-	border: 1px solid rgba(255, 255, 255, 0.24);
+.fc-stats-strip .fc-stat-card {
+	background: rgba(255, 255, 255, 0.72);
+	-webkit-backdrop-filter: blur(18px) saturate(170%);
+	backdrop-filter: blur(18px) saturate(170%);
+	border: 1px solid rgba(255, 255, 255, 0.92);
 	box-shadow:
-		0 10px 28px rgba(3, 16, 38, 0.22),
-		inset 0 1px 0 rgba(255, 255, 255, 0.32);
+		0 8px 24px rgba(22, 82, 168, 0.06),
+		inset 0 1px 0 rgba(255, 255, 255, 0.95);
 }
 
-.fc-stats-grid--hero .fc-stat-card:hover {
-	background: linear-gradient(
-		180deg,
-		rgba(255, 255, 255, 0.22) 0%,
-		rgba(255, 255, 255, 0.12) 100%
-	);
-	border-color: rgba(255, 255, 255, 0.36);
+.fc-stats-strip .fc-stat-card:hover {
+	background: rgba(255, 255, 255, 0.88);
+	box-shadow:
+		0 12px 28px rgba(22, 82, 168, 0.1),
+		inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
 .fc-catalog-section--tinted .fc-card,

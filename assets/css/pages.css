@@ -179,42 +179,43 @@
 /* ==========================================================================
    TENTANG KAMI PAGE
    ========================================================================== */
+.fc-stats-strip {
+	background: linear-gradient(135deg, #e8f1fd 0%, #f3f7fe 55%, #e6effc 100%);
+	border-bottom: 1px solid var(--fc-border-soft);
+	padding: 32px 0;
+}
+
 .fc-stats-grid {
 	display: grid;
 	grid-template-columns: repeat(4, minmax(0, 1fr));
 	gap: 18px;
-	margin-top: 44px;
-	position: relative;
-	z-index: 2;
 }
 
 .fc-stat-card {
-	background: rgba(255, 255, 255, 0.1);
+	background: #ffffff;
 	border-radius: var(--fc-radius-lg);
-	padding: 22px 20px;
-	border: 1px solid rgba(255, 255, 255, 0.22);
+	padding: 24px 20px;
+	border: 1px solid rgba(255, 255, 255, 0.9);
 	text-align: center;
-	transition: transform var(--fc-transition), background-color var(--fc-transition), border-color var(--fc-transition);
+	transition: transform var(--fc-transition), box-shadow var(--fc-transition), background-color var(--fc-transition);
 }
 
 .fc-stat-card:hover {
 	transform: translateY(-2px);
-	background: rgba(255, 255, 255, 0.16);
-	border-color: rgba(255, 255, 255, 0.34);
 }
 
 .fc-stat-card__value {
 	font-size: 30px;
 	font-weight: 700;
 	letter-spacing: -0.02em;
-	color: #ffffff;
+	color: var(--fc-primary);
 	line-height: 1.15;
 	margin-bottom: 6px;
 }
 
 .fc-stat-card__label {
 	font-size: 13px;
-	color: rgba(255, 255, 255, 0.84);
+	color: var(--fc-text-secondary);
 	font-weight: 500;
 }
 
