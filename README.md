@@ -92,16 +92,54 @@ fresh-consultant-theme/
 
 ---
 
-## Cara Instalasi & Pengujian di WordPress
+## Cara Instalasi & Panduan Pengujian (Untuk Tim Reviewer)
 
-1. Clone repository ini ke dalam direktori `wp-content/themes/fresh-consultant-theme/`:
+### Prasyarat Lingkungan
+- **WordPress**: versi `6.0+` (LocalWP, Laragon, XAMPP, MAMP, atau Docker)
+- **PHP**: versi `8.0+`
+- **Plugin tambahan**: **Tidak diperlukan** (100% native WordPress)
+- **Build step (`npm`/`composer`)**: **Tidak diperlukan** (langsung siap aktif)
+
+### Langkah Instalasi Step-by-Step
+
+1. **Masuk ke direktori tema WordPress** di instalasi lokal Anda:
+   ```bash
+   cd /path/to/wordpress/wp-content/themes/
+   ```
+2. **Clone repository ini**:
    ```bash
    git clone https://github.com/adeepe/fresh-consultant-theme.git
    ```
-2. Masuk ke **WP Admin → Appearance → Themes**, lalu klik **Activate** pada **Fresh Consultant Theme**.
-3. Tema akan otomatis menjalankan seeder untuk membuat taksonomi, 31 program pelatihan contoh, dan halaman `/pendaftaran-pelatihan/`.
-4. *(Opsional)* Buka **WP Admin → Settings → Permalinks** lalu klik **Save Changes** (atau buka **Pelatihan → Data Demo → Sinkronkan Data Demo & Flush Permalinks**) agar seluruh slug `/pelatihan/...` dan `/pendaftaran-pelatihan/` aktif.
-5. Cek hasil pengiriman form di **WP Admin → Pendaftaran**.
+3. **Aktifkan tema di WP Admin**:
+   - Buka `WP Admin → Appearance → Themes` (Tampilan → Tema).
+   - Pilih **Fresh Consultant Theme**, lalu klik **Activate**.
+   - Saat diaktifkan, auto-seeder otomatis membuat **4 taksonomi**, **31 program pelatihan contoh** (16 Sertifikasi & 15 Non Sertifikasi), dan halaman **Pendaftaran Pelatihan** (`/pendaftaran-pelatihan/`).
+4. **Pastikan struktur Permalink menggunakan Post Name**:
+   - Buka `WP Admin → Settings → Permalinks`.
+   - Pilih **Post name** (`/%postname%/`), lalu klik **Save Changes** agar URL `/pelatihan/...` dan `/pendaftaran-pelatihan/` aktif tanpa error 404.
+5. *(Opsional)* Jika data demo perlu disinkronkan ulang kapan saja, buka `WP Admin → Pelatihan → Data Demo` lalu klik **Sinkronkan Data Demo & Flush Permalinks**.
+
+### Checklist Skenario Pengujian untuk Reviewer
+
+1. **Halaman Program Pelatihan — `/` atau `/pelatihan/` (Design 1.1)**
+   - Coba cari kata kunci (misal `K3` atau `ISO`) lalu klik **Cari Pelatihan**, dan coba tombol clear (`x`) pada kolom pencarian.
+   - Uji seluruh 5 dropdown filter (`Kategori`, `Metode`, `Sertifikasi`, `Lokasi`, `Urutkan`) — grid & jumlah program (`X Program`) akan diperbarui secara AJAX beserta URL query parameter.
+   - Uji pagination independen (`< 1 2 >`) di section **Sertifikasi** maupun **Non Sertifikasi**, lalu klik **Reset Filter**.
+   - Klik ikon kaca pembesar di navbar untuk menguji modal pencarian cepat, dan uji tampilan responsif di viewport mobile (`375px` / `768px`).
+2. **Halaman Detail Pelatihan — klik kartu pertama `TKBT Tingkat 2` (Design 1.2)**
+   - Uji klik tab navigasi sticky (`Overview`, `Kurikulum`, `Persyaratan`, `Fasilitas`, `Training Method`, `Jadwal`) dan perhatikan scroll-spy otomatis saat halaman di-scroll.
+   - Uji buka/tutup accordion pada bagian **Modul yang Dipelajari**.
+   - Uji validasi form sidebar kanan (submit kosong → muncul error per kolom), lalu isi data valid dan kirim → muncul pesan sukses dengan kode referensi `FC-YYYY-XXXX`.
+3. **Halaman Pendaftaran Multi-Step — `/pendaftaran-pelatihan/` (Design 1.3)**
+   - Klik tombol **Daftar Pelatihan Sekarang** dari halaman detail (atau **Hubungi Kami** di header) — jika berasal dari halaman detail, kolom **Judul Pelatihan** otomatis terisi.
+   - Uji validasi & navigasi **Langkah 1 → Langkah 2 → Langkah 3**, cek **Ringkasan Pendaftaran** di Langkah 3, lalu kirim hingga muncul layar konfirmasi sukses.
+4. **Verifikasi Pengelolaan CMS di WP Admin**
+   - **Data Program Pelatihan**: Buka `WP Admin → Pelatihan` dan klik *Edit* pada salah satu item untuk memeriksa **Meta Box Detail Program Pelatihan** (tanggal, highlight sertifikat, format kurikulum accordion, persyaratan, fasilitas, metode, jadwal) dan 4 taksonomi.
+   - **Inbox Data Pendaftaran**: Buka `WP Admin → Pendaftaran` untuk melihat seluruh data pendaftaran yang masuk dari form sidebar maupun form bertahap 3 langkah beserta kolom ringkasan & detail lengkapnya.
+
+### Troubleshooting Singkat
+- **Halaman `/pelatihan/...` atau `/pendaftaran-pelatihan/` menampilkan 404**: Buka `WP Admin → Settings → Permalinks` → pastikan terpilih **Post name** → klik **Save Changes**.
+- **Daftar pelatihan masih kosong**: Buka `WP Admin → Pelatihan → Data Demo` → klik **Sinkronkan Data Demo & Flush Permalinks**.
 
 ---
 
