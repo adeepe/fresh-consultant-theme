@@ -1,0 +1,488 @@
+/**
+ * Fresh Consultant Motion, Transitions, Validation Feedback & Toast Notification Styles
+ * Respects prefers-reduced-motion for accessibility.
+ */
+
+/* ==========================================================================
+   HERO ENTRANCE ANIMATIONS
+   ========================================================================== */
+@keyframes fc-fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fc-accent-grow {
+	from {
+		transform: scaleY(0);
+	}
+	to {
+		transform: scaleY(1);
+	}
+}
+
+@keyframes fc-shake {
+	0%, 100% {
+		transform: translateX(0);
+	}
+	20%, 60% {
+		transform: translateX(-5px);
+	}
+	40%, 80% {
+		transform: translateX(5px);
+	}
+}
+
+@keyframes fc-check-draw {
+	from {
+		stroke-dashoffset: 48;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+@keyframes fc-toast-progress {
+	from {
+		transform: scaleX(1);
+	}
+	to {
+		transform: scaleX(0);
+	}
+}
+
+@keyframes fc-card-pop {
+	from {
+		opacity: 0;
+		transform: translateY(14px) scale(0.985);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+.fc-archive-hero__eyebrow {
+	animation: fc-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fc-archive-hero__accent {
+	transform-origin: top center;
+	animation: fc-accent-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.fc-archive-hero__title {
+	animation: fc-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+.fc-detail-hero__info {
+	animation: fc-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fc-detail-hero__visual {
+	animation: fc-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.fc-wizard-card {
+	animation: fc-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
+   SCROLL REVEAL & STAGGERED CARD ENTRANCE
+   ========================================================================== */
+.fc-reveal {
+	opacity: 0;
+	transform: translateY(20px);
+	transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-reveal.is-revealed {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.fc-cards-grid .fc-card {
+	animation: fc-card-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.fc-cards-grid .fc-card:nth-child(3n + 2) {
+	animation-delay: 0.06s;
+}
+
+.fc-cards-grid .fc-card:nth-child(3n + 3) {
+	animation-delay: 0.12s;
+}
+
+/* Tactile button press */
+.fc-btn:active:not(:disabled) {
+	transform: scale(0.98);
+}
+
+/* ==========================================================================
+   SMOOTH CSS-GRID ACCORDION TRANSITION (Single Pelatihan)
+   ========================================================================== */
+.fc-accordion .fc-accordion__panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.25s ease;
+}
+
+.fc-accordion.is-open .fc-accordion__panel {
+	display: grid;
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.fc-accordion__panel-inner {
+	overflow: hidden;
+}
+
+/* ==========================================================================
+   ENHANCED FORM VALIDATION FEEDBACK (Valid Green, Error Shake, Step Slide)
+   ========================================================================== */
+.fc-input.is-valid,
+.fc-select.is-valid,
+.fc-textarea.is-valid {
+	border-color: var(--fc-success);
+	background-color: #fcfffd;
+}
+
+.fc-input.is-valid:focus,
+.fc-select.is-valid:focus,
+.fc-textarea.is-valid:focus {
+	border-color: var(--fc-success);
+	box-shadow: 0 0 0 3px rgba(22, 179, 100, 0.14);
+}
+
+.fc-field.is-shaking {
+	animation: fc-shake 0.38s ease;
+}
+
+.fc-field__error {
+	transform: translateY(-2px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fc-field__error.is-visible {
+	transform: translateY(0);
+}
+
+/* Wizard Directional Step Transition */
+@keyframes fc-slide-from-right {
+	from {
+		opacity: 0;
+		transform: translateX(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes fc-slide-from-left {
+	from {
+		opacity: 0;
+		transform: translateX(-20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.fc-wizard__step.is-active.is-dir-next {
+	animation: fc-slide-from-right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-wizard__step.is-active.is-dir-prev {
+	animation: fc-slide-from-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Animated Success Checkmark Draw */
+.fc-wizard__success.is-visible .fc-wizard__success-icon svg path {
+	stroke-dasharray: 48;
+	stroke-dashoffset: 0;
+	animation: fc-check-draw 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+/* ==========================================================================
+   READING PROGRESS BAR (Detail Page)
+   ========================================================================== */
+.fc-reading-progress {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 3px;
+	z-index: 95;
+	background: transparent;
+	pointer-events: none;
+}
+
+.admin-bar .fc-reading-progress {
+	top: 32px;
+}
+
+@media (max-width: 782px) {
+	.admin-bar .fc-reading-progress {
+		top: 46px;
+	}
+}
+
+@media (max-width: 600px) {
+	.admin-bar .fc-reading-progress {
+		top: 0;
+	}
+}
+
+.fc-reading-progress__bar {
+	width: 0%;
+	height: 100%;
+	background: linear-gradient(90deg, #1652a8 0%, #3b82f6 65%, #16b364 100%);
+	transition: width 0.08s linear;
+}
+
+/* ==========================================================================
+   FLOATING TOAST NOTIFICATIONS (Success / Error / Info)
+   ========================================================================== */
+.fc-toast-stack {
+	position: fixed;
+	top: 96px;
+	right: 24px;
+	z-index: 140;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	width: min(390px, calc(100vw - 32px));
+	pointer-events: none;
+}
+
+.admin-bar .fc-toast-stack {
+	top: 124px;
+}
+
+.fc-toast {
+	position: relative;
+	pointer-events: auto;
+	display: flex;
+	align-items: flex-start;
+	gap: 12px;
+	padding: 14px 16px 16px;
+	background-color: #ffffff;
+	border-radius: 14px;
+	border: 1px solid var(--fc-border);
+	border-left-width: 4px;
+	box-shadow: 0 16px 38px rgba(3, 16, 38, 0.16);
+	overflow: hidden;
+	opacity: 0;
+	transform: translateX(24px) scale(0.97);
+	transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fc-toast.is-visible {
+	opacity: 1;
+	transform: translateX(0) scale(1);
+}
+
+.fc-toast.is-leaving {
+	opacity: 0;
+	transform: translateX(24px) scale(0.96);
+}
+
+.fc-toast--success {
+	border-left-color: var(--fc-success);
+}
+
+.fc-toast--error {
+	border-left-color: var(--fc-danger);
+}
+
+.fc-toast--info {
+	border-left-color: var(--fc-primary);
+}
+
+.fc-toast__icon {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	margin-top: 1px;
+}
+
+.fc-toast--success .fc-toast__icon {
+	background-color: var(--fc-success-soft);
+	color: var(--fc-success);
+}
+
+.fc-toast--error .fc-toast__icon {
+	background-color: var(--fc-danger-soft);
+	color: var(--fc-danger);
+}
+
+.fc-toast--info .fc-toast__icon {
+	background-color: var(--fc-primary-soft);
+	color: var(--fc-primary);
+}
+
+.fc-toast__body {
+	flex: 1;
+	min-width: 0;
+}
+
+.fc-toast__title {
+	font-size: 13.5px;
+	font-weight: 700;
+	color: var(--fc-text);
+	line-height: 1.35;
+	margin-bottom: 2px;
+}
+
+.fc-toast__msg {
+	font-size: 12.5px;
+	color: var(--fc-text-secondary);
+	line-height: 1.48;
+}
+
+.fc-toast__close {
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: var(--fc-text-muted);
+	flex-shrink: 0;
+	transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.fc-toast__close:hover {
+	background-color: var(--fc-bg-subtle);
+	color: var(--fc-text);
+}
+
+.fc-toast__timer {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 3px;
+	transform-origin: left center;
+	animation: fc-toast-progress linear forwards;
+}
+
+.fc-toast--success .fc-toast__timer {
+	background-color: var(--fc-success);
+}
+
+.fc-toast--error .fc-toast__timer {
+	background-color: var(--fc-danger);
+}
+
+.fc-toast--info .fc-toast__timer {
+	background-color: var(--fc-primary);
+}
+
+/* ==========================================================================
+   BACK TO TOP FLOATING BUTTON
+   ========================================================================== */
+.fc-back-to-top {
+	position: fixed;
+	right: 24px;
+	bottom: 28px;
+	z-index: 85;
+	width: 44px;
+	height: 44px;
+	border-radius: 50%;
+	background-color: var(--fc-primary);
+	color: #ffffff;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 10px 24px rgba(22, 82, 168, 0.34);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(14px);
+	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease, background-color 0.2s ease;
+}
+
+.fc-back-to-top.is-visible {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.fc-back-to-top:hover {
+	background-color: var(--fc-primary-hover);
+	transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   ARCHIVE AJAX LOADING BAR SHIMMER
+   ========================================================================== */
+.fc-filter-loading-bar {
+	height: 3px;
+	width: 100%;
+	border-radius: 99px;
+	margin-top: 14px;
+	background: linear-gradient(90deg, transparent 0%, #1652a8 45%, #3b82f6 55%, transparent 100%);
+	background-size: 200% 100%;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+	pointer-events: none;
+}
+
+.fc-filter-loading-bar.is-active {
+	opacity: 1;
+	animation: fc-loading-sweep 1.1s linear infinite;
+}
+
+@keyframes fc-loading-sweep {
+	from {
+		background-position: 100% 0;
+	}
+	to {
+		background-position: -100% 0;
+	}
+}
+
+@media (max-width: 640px) {
+	.fc-toast-stack {
+		top: 76px;
+		right: 16px;
+		left: 16px;
+		width: auto;
+	}
+
+	.fc-back-to-top {
+		right: 16px;
+		bottom: 18px;
+		width: 40px;
+		height: 40px;
+	}
+}
+
+/* Respect User Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.fc-reveal {
+		opacity: 1;
+		transform: none;
+	}
+}

@@ -19,6 +19,7 @@
 	const resetBtn = document.getElementById('fc-filter-reset-btn');
 	const sertCountEl = document.getElementById('fc-count-sertifikasi');
 	const nonCountEl = document.getElementById('fc-count-non-sertifikasi');
+	const loadingBar = document.getElementById('fc-filter-loading-bar');
 	const initialParams = new URLSearchParams(window.location.search);
 
 	const state = {
@@ -88,6 +89,7 @@
 
 		if (sertSection) sertSection.classList.add('is-loading');
 		if (nonSection) nonSection.classList.add('is-loading');
+		if (loadingBar) loadingBar.classList.add('is-active');
 
 		syncSelectHighlights();
 		syncUrlParams();
@@ -149,10 +151,14 @@
 		} catch (err) {
 			if (err.name !== 'AbortError') {
 				console.error('Failed to filter pelatihan:', err);
+				if (window.fcToast) {
+					window.fcToast.show('error', 'Gagal Memuat Data', 'Terjadi kendala jaringan saat memfilter program pelatihan.');
+				}
 			}
 		} finally {
 			if (sertSection) sertSection.classList.remove('is-loading');
 			if (nonSection) nonSection.classList.remove('is-loading');
+			if (loadingBar) loadingBar.classList.remove('is-active');
 		}
 	}
 
@@ -172,6 +178,9 @@
 		});
 
 		fetchCatalog();
+		if (window.fcToast) {
+			window.fcToast.show('info', 'Filter Direset', 'Menampilkan seluruh program pelatihan yang tersedia.', 3000);
+		}
 	}
 
 	// Search form submit.
@@ -181,6 +190,9 @@
 		state.page_sert = 1;
 		state.page_non = 1;
 		fetchCatalog();
+		if (window.fcToast) {
+			window.fcToast.show('info', 'Filter Direset', 'Menampilkan seluruh program pelatihan yang tersedia.', 3000);
+		}
 	});
 
 	// Native clear ("x") button on <input type="search">.

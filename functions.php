@@ -82,6 +82,13 @@ function fc_enqueue_assets() {
 		FC_THEME_VERSION
 	);
 
+	wp_enqueue_style(
+		'fc-animations',
+		FC_THEME_URI . '/assets/css/animations.css',
+		array( 'fc-layout' ),
+		FC_THEME_VERSION
+	);
+
 	// Main layout & navigation script.
 	wp_enqueue_script(
 		'fc-main',

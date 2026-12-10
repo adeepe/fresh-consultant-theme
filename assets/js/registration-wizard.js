@@ -1,5 +1,9 @@
 /**
  * Fresh Consultant 3-Step Registration Wizard Controller
+ * Features:
+ * - Directional slide transitions between steps
+ * - Real-time blur/input validation with green valid state & shake on error
+ * - Live summary preview & AJAX submission with toast notifications
  */
 (function () {
 	'use strict';
@@ -30,24 +34,57 @@
 
 	let currentStep = 1;
 
-	function clearFieldError(input) {
-		input.classList.remove('is-invalid');
+	function setFieldState(input, errorMsg, shake) {
 		const field = input.closest('.fc-field');
 		const err = field ? field.querySelector('.fc-field__error') : null;
+
+		if (errorMsg) {
+			input.classList.remove('is-valid');
+			input.classList.add('is-invalid');
+			if (err) {
+				err.textContent = errorMsg;
+				err.classList.add('is-visible');
+			}
+			if (shake && field) {
+				field.classList.remove('is-shaking');
+				void field.offsetWidth;
+				field.classList.add('is-shaking');
+			}
+			return false;
+		}
+
+		input.classList.remove('is-invalid');
+		if (input.value.trim().length > 0 && input.hasAttribute('required')) {
+			input.classList.add('is-valid');
+		} else {
+			input.classList.remove('is-valid');
+		}
 		if (err) {
 			err.textContent = '';
 			err.classList.remove('is-visible');
 		}
+		return true;
 	}
 
-	function setFieldError(input, message) {
-		input.classList.add('is-invalid');
-		const field = input.closest('.fc-field');
-		const err = field ? field.querySelector('.fc-field__error') : null;
-		if (err) {
-			err.textContent = message;
-			err.classList.add('is-visible');
+	function validateSingleInput(input, shake = false) {
+		const value = input.value.trim();
+
+		if (input.hasAttribute('required') && !value) {
+			return setFieldState(input, input.getAttribute('data-error-msg') || 'Kolom ini wajib diisi.', shake);
 		}
+
+		if (input.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+			return setFieldState(input, 'Masukkan alamat email yang valid (contoh: nama@perusahaan.com).', shake);
+		}
+
+		if (input.name === 'hp' && value) {
+			const digits = value.replace(/\D+/g, '');
+			if (digits.length < 9 || digits.length > 15) {
+				return setFieldState(input, 'Masukkan nomor HP / WhatsApp valid (9–15 digit).', shake);
+			}
+		}
+
+		return setFieldState(input, '', false);
 	}
 
 	function hideAlert() {
@@ -77,12 +114,19 @@
 	}
 
 	function goToStep(stepNum) {
+		const prevStep = currentStep;
 		currentStep = Math.max(1, Math.min(3, stepNum));
+		const dirClass = currentStep >= prevStep ? 'is-dir-next' : 'is-dir-prev';
 		hideAlert();
 
 		steps.forEach((panel) => {
 			const num = parseInt(panel.getAttribute('data-fc-step'), 10);
-			panel.classList.toggle('is-active', num === currentStep);
+			panel.classList.remove('is-dir-next', 'is-dir-prev');
+			const isMatch = num === currentStep;
+			panel.classList.toggle('is-active', isMatch);
+			if (isMatch) {
+				panel.classList.add(dirClass);
+			}
 		});
 
 		const progressTrack = document.querySelector('.fc-wizard__progress');
@@ -120,37 +164,40 @@
 		const panel = form.querySelector('[data-fc-step="' + stepNum + '"]');
 		if (!panel) return true;
 
-		let valid = true;
+		let firstInvalid = null;
 		const inputs = panel.querySelectorAll('input, select, textarea');
 
 		inputs.forEach((input) => {
-			clearFieldError(input);
-			const value = input.value.trim();
-
-			if (input.hasAttribute('required') && !value) {
-				setFieldError(input, input.getAttribute('data-error-msg') || 'Kolom ini wajib diisi.');
-				valid = false;
-				return;
-			}
-
-			if (input.type === 'email' && value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-				setFieldError(input, 'Masukkan alamat email yang valid.');
-				valid = false;
-				return;
-			}
-
-			if (input.name === 'hp' && value && value.replace(/\D+/g, '').length < 8) {
-				setFieldError(input, 'Masukkan nomor HP / WhatsApp minimal 8 digit.');
-				valid = false;
+			const ok = validateSingleInput(input, true);
+			if (!ok && !firstInvalid) {
+				firstInvalid = input;
 			}
 		});
 
-		return valid;
+		if (firstInvalid) {
+			firstInvalid.focus();
+			if (window.fcToast) {
+				window.fcToast.show('error', 'Data Langkah ' + stepNum + ' Belum Lengkap', 'Lengkapi kolom wajib yang ditandai merah sebelum melanjutkan.');
+			}
+			return false;
+		}
+
+		return true;
 	}
 
+	// Real-time blur & live re-validation.
 	form.querySelectorAll('input, select, textarea').forEach((el) => {
-		el.addEventListener('input', () => clearFieldError(el));
-		el.addEventListener('change', () => clearFieldError(el));
+		el.addEventListener('blur', () => {
+			if (el.value.trim().length > 0 || el.classList.contains('is-invalid')) {
+				validateSingleInput(el, false);
+			}
+		});
+		el.addEventListener('input', () => {
+			if (el.classList.contains('is-invalid') || el.classList.contains('is-valid')) {
+				validateSingleInput(el, false);
+			}
+		});
+		el.addEventListener('change', () => validateSingleInput(el, false));
 	});
 
 	// Next / Prev button triggers.
@@ -212,11 +259,22 @@
 				if (successCodeEl) successCodeEl.textContent = 'Kode Referensi: ' + payload.data.code;
 				if (successDescEl) successDescEl.textContent = payload.data.message;
 				if (successBlock) successBlock.classList.add('is-visible');
+				if (window.fcToast) {
+					window.fcToast.show('success', 'Pendaftaran Terkirim (' + payload.data.code + ')', 'Data kebutuhan pelatihan Anda berhasil disimpan.');
+				}
 			} else {
-				showAlert('error', (payload.data && payload.data.message) || 'Pendaftaran gagal dikirim.');
+				const errMsg = (payload.data && payload.data.message) || 'Pendaftaran gagal dikirim.';
+				showAlert('error', errMsg);
+				if (window.fcToast) {
+					window.fcToast.show('error', 'Pendaftaran Gagal', errMsg);
+				}
 			}
 		} catch (err) {
-			showAlert('error', 'Terjadi kesalahan jaringan. Silakan coba lagi.');
+			const netMsg = 'Terjadi kesalahan jaringan. Silakan coba lagi.';
+			showAlert('error', netMsg);
+			if (window.fcToast) {
+				window.fcToast.show('error', 'Koneksi Bermasalah', netMsg);
+			}
 		} finally {
 			if (submitBtn) {
 				submitBtn.disabled = false;
@@ -228,6 +286,7 @@
 	if (resetWizardBtn) {
 		resetWizardBtn.addEventListener('click', () => {
 			form.reset();
+			form.querySelectorAll('.is-valid, .is-invalid').forEach((el) => el.classList.remove('is-valid', 'is-invalid'));
 			if (headerBlock) headerBlock.style.display = '';
 			form.style.display = '';
 			if (successBlock) successBlock.classList.remove('is-visible');

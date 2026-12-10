@@ -158,6 +158,7 @@ $hero_bg = FC_THEME_URI . '/assets/images/hero-pelatihan.jpg';
 						<?php esc_html_e( 'Reset Filter', 'fresh-consultant' ); ?>
 					</button>
 				</div>
+				<div id="fc-filter-loading-bar" class="fc-filter-loading-bar" aria-hidden="true"></div>
 			</form>
 		</div>
 	</section>

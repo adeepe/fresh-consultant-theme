@@ -34,6 +34,12 @@ Custom WordPress theme murni (**PHP + Vanilla CSS + Vanilla JS**, tanpa plugin t
   3. **Langkah 3 — Detail Pelaksanaan & Konfirmasi**: `Metode Pelatihan *`, `Rencana Lokasi`, `Rencana Tanggal`, `Catatan Tambahan`, serta **Ringkasan Pendaftaran** live sebelum kirim.
 - **Success Confirmation State** menampilkan kode referensi registrasi unik (`FC-YYYY-XXXX`).
 
+### 4. Nilai Tambah — Animasi, Transisi, Validasi Real-Time & Notifikasi (`assets/css/animations.css`)
+- **Floating Toast Notification System** (`window.fcToast`): notifikasi melayang dengan ikon status **Sukses** (hijau), **Gagal/Validasi** (merah), dan **Info** (biru), lengkap dengan progress bar auto-dismiss dan tombol tutup manual.
+- **Validasi Formulir Real-Time & Micro-Feedback**: validasi otomatis saat `blur`/`input` (format email, nomor HP 9–15 digit, field wajib), highlight border hijau `.is-valid` saat valid, efek horizontal **shake** `.is-shaking` pada kolom error, serta auto-focus ke field error pertama.
+- **Animasi Masuk & Scroll-Reveal**: hero entrance animation, *IntersectionObserver* scroll-reveal, stagger animasi kartu pelatihan, sweep loading bar saat AJAX filter bekerja, serta dukungan penuh `@media (prefers-reduced-motion: reduce)`.
+- **Transisi UI Halus**: transisi buka/tutup accordion kurikulum berbasis `CSS Grid` (`grid-template-rows: 0fr → 1fr`), transisi geser kanan/kiri antar-langkah wizard, animasi *stroke-draw* ikon centang sukses, **Reading Progress Bar** di halaman detail, dan tombol melayang **Back to Top**.
+
 ---
 
 ## Arsitektur Native WordPress (Zero Plugin Dependency)
@@ -79,6 +85,7 @@ fresh-consultant-theme/
     ├── css/
     │   ├── tokens.css
     │   ├── layout.css
+    │   ├── animations.css
     │   ├── archive.css
     │   ├── single.css
     │   └── registration.css

@@ -282,11 +282,19 @@
 }
 
 .fc-accordion__panel {
-	display: none;
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition: grid-template-rows 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.25s ease;
 }
 
 .fc-accordion.is-open .fc-accordion__panel {
-	display: block;
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.fc-accordion__panel-inner {
+	overflow: hidden;
 }
 
 /* Checklist Card (used in Accordion, Persyaratan, Fasilitas, Training Method) */

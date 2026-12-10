@@ -98,4 +98,87 @@
 			closeSearchModal();
 		}
 	});
+
+	// 5. Global Toast Notification API (window.fcToast.show).
+	const toastStack = document.getElementById('fc-toast-stack');
+	const toastIcons = {
+		success: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+		error: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+		info: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+	};
+
+	function showToast(type, title, message, duration = 4800) {
+		if (!toastStack) return;
+		const safeType = ['success', 'error', 'info'].includes(type) ? type : 'info';
+		const toast = document.createElement('div');
+		toast.className = 'fc-toast fc-toast--' + safeType;
+		toast.setAttribute('role', safeType === 'error' ? 'alert' : 'status');
+
+		toast.innerHTML =
+			'<span class="fc-toast__icon">' + toastIcons[safeType] + '</span>' +
+			'<div class="fc-toast__body">' +
+				'<div class="fc-toast__title"></div>' +
+				'<div class="fc-toast__msg"></div>' +
+			'</div>' +
+			'<button type="button" class="fc-toast__close" aria-label="Tutup notifikasi">' +
+				'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+			'</button>' +
+			'<span class="fc-toast__timer" style="animation-duration:' + duration + 'ms;"></span>';
+
+		toast.querySelector('.fc-toast__title').textContent = title;
+		toast.querySelector('.fc-toast__msg').textContent = message;
+
+		let closed = false;
+		const dismiss = () => {
+			if (closed) return;
+			closed = true;
+			toast.classList.remove('is-visible');
+			toast.classList.add('is-leaving');
+			setTimeout(() => toast.remove(), 300);
+		};
+
+		toast.querySelector('.fc-toast__close').addEventListener('click', dismiss);
+		toastStack.appendChild(toast);
+
+		// Keep at most 3 stacked toasts.
+		while (toastStack.children.length > 3) {
+			toastStack.firstElementChild.remove();
+		}
+
+		requestAnimationFrame(() => toast.classList.add('is-visible'));
+		setTimeout(dismiss, duration);
+	}
+
+	window.fcToast = { show: showToast };
+
+	// 6. Scroll Reveal Observer (for sections and cards).
+	const revealTargets = document.querySelectorAll('.fc-detail-section, .fc-related-section, .fc-catalog-section .fc-section-header');
+	if ('IntersectionObserver' in window && revealTargets.length > 0) {
+		revealTargets.forEach((el) => el.classList.add('fc-reveal'));
+		const revealObserver = new IntersectionObserver(
+			(entries, obs) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						entry.target.classList.add('is-revealed');
+						obs.unobserve(entry.target);
+					}
+				});
+			},
+			{ threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+		);
+		revealTargets.forEach((el) => revealObserver.observe(el));
+	}
+
+	// 7. Back-to-Top Floating Button.
+	const backToTopBtn = document.getElementById('fc-back-to-top');
+	if (backToTopBtn) {
+		const toggleBackToTop = () => {
+			backToTopBtn.classList.toggle('is-visible', window.scrollY > 420);
+		};
+		toggleBackToTop();
+		window.addEventListener('scroll', toggleBackToTop, { passive: true });
+		backToTopBtn.addEventListener('click', () => {
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		});
+	}
 })();

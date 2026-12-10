@@ -1,13 +1,27 @@
 /**
  * Single Pelatihan Page Interactions
- * - Curriculum accordion toggles
+ * - Reading progress bar
+ * - Smooth CSS-grid curriculum accordion toggles
  * - Smooth anchor tab scrolling + IntersectionObserver scroll-spy
- * - Sidebar registration form validation & AJAX submit
+ * - Real-time form validation (valid/invalid/shake) + AJAX submit + toast notifications
  */
 (function () {
 	'use strict';
 
-	// 1. Curriculum Accordion toggles.
+	// 1. Reading Progress Bar.
+	const progressBar = document.getElementById('fc-reading-progress-bar');
+	if (progressBar) {
+		const updateProgress = () => {
+			const scrollTop = window.scrollY;
+			const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+			const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+			progressBar.style.width = pct.toFixed(1) + '%';
+		};
+		updateProgress();
+		window.addEventListener('scroll', updateProgress, { passive: true });
+	}
+
+	// 2. Curriculum Accordion toggles.
 	document.querySelectorAll('[data-fc-accordion-trigger]').forEach((trigger) => {
 		trigger.addEventListener('click', () => {
 			const card = trigger.closest('.fc-accordion');
@@ -17,7 +31,7 @@
 		});
 	});
 
-	// 2. Anchor Tabs Scroll-Spy & Smooth Scroll.
+	// 3. Anchor Tabs Scroll-Spy & Smooth Scroll.
 	const tabLinks = Array.from(document.querySelectorAll('.fc-detail-tab'));
 	const sections = tabLinks
 		.map((link) => {
@@ -68,7 +82,7 @@
 		sections.forEach((sec) => observer.observe(sec));
 	}
 
-	// 3. Sidebar Quick Registration AJAX Form.
+	// 4. Sidebar Quick Registration AJAX Form with Real-Time Validation & Toasts.
 	const form = document.getElementById('fc-sidebar-registration-form');
 	if (!form || typeof window.fcFormConfig === 'undefined') {
 		return;
@@ -78,26 +92,69 @@
 	const submitBtn = form.querySelector('button[type="submit"]');
 	const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
 
-	function clearFieldError(input) {
-		input.classList.remove('is-invalid');
+	const fieldRules = {
+		nama: { required: true, minLen: 2, msg: 'Nama lengkap wajib diisi (minimal 2 karakter).' },
+		perusahaan: { required: true, minLen: 2, msg: 'Nama perusahaan wajib diisi.' },
+		email: { required: true, email: true, msg: 'Masukkan alamat email yang valid (contoh: nama@perusahaan.com).' },
+		hp: { required: true, phone: true, msg: 'Masukkan nomor HP / WhatsApp valid (9–15 digit).' },
+		pelatihan: { required: true, minLen: 3, msg: 'Judul pelatihan wajib diisi.' },
+		pesan: { required: true, minLen: 4, msg: 'Tuliskan pesan atau pertanyaan singkat Anda.' },
+	};
+
+	function setFieldState(input, errorMsg, shake) {
 		const field = input.closest('.fc-field');
-		const err = field ? field.querySelector('.fc-field__error') : null;
-		if (err) {
-			err.textContent = '';
-			err.classList.remove('is-visible');
+		const errEl = field ? field.querySelector('.fc-field__error') : null;
+
+		if (errorMsg) {
+			input.classList.remove('is-valid');
+			input.classList.add('is-invalid');
+			if (errEl) {
+				errEl.textContent = errorMsg;
+				errEl.classList.add('is-visible');
+			}
+			if (shake && field) {
+				field.classList.remove('is-shaking');
+				void field.offsetWidth;
+				field.classList.add('is-shaking');
+			}
+			return false;
 		}
+
+		input.classList.remove('is-invalid');
+		if (input.value.trim().length > 0) {
+			input.classList.add('is-valid');
+		} else {
+			input.classList.remove('is-valid');
+		}
+		if (errEl) {
+			errEl.textContent = '';
+			errEl.classList.remove('is-visible');
+		}
+		return true;
 	}
 
-	function setFieldError(name, msg) {
-		const input = form.querySelector('[name="' + name + '"]');
-		if (!input) return;
-		input.classList.add('is-invalid');
-		const field = input.closest('.fc-field');
-		const err = field ? field.querySelector('.fc-field__error') : null;
-		if (err) {
-			err.textContent = msg;
-			err.classList.add('is-visible');
+	function validateField(input, shake = false) {
+		const rule = fieldRules[input.name];
+		if (!rule) return true;
+		const val = input.value.trim();
+
+		if (rule.required && !val) {
+			return setFieldState(input, rule.msg, shake);
 		}
+		if (rule.minLen && val.length < rule.minLen) {
+			return setFieldState(input, rule.msg, shake);
+		}
+		if (rule.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+			return setFieldState(input, rule.msg, shake);
+		}
+		if (rule.phone) {
+			const digits = val.replace(/\D+/g, '');
+			if (digits.length < 9 || digits.length > 15) {
+				return setFieldState(input, rule.msg, shake);
+			}
+		}
+
+		return setFieldState(input, '', false);
 	}
 
 	function showAlert(type, message) {
@@ -106,8 +163,18 @@
 		alertBox.textContent = message;
 	}
 
+	// Real-time validation on blur and re-check on input.
 	form.querySelectorAll('input, textarea').forEach((el) => {
-		el.addEventListener('input', () => clearFieldError(el));
+		el.addEventListener('blur', () => {
+			if (el.value.trim().length > 0 || el.classList.contains('is-invalid')) {
+				validateField(el, false);
+			}
+		});
+		el.addEventListener('input', () => {
+			if (el.classList.contains('is-invalid') || el.classList.contains('is-valid')) {
+				validateField(el, false);
+			}
+		});
 	});
 
 	form.addEventListener('submit', async (event) => {
@@ -118,36 +185,21 @@
 			alertBox.textContent = '';
 		}
 
-		// Client-side validation.
-		let hasError = false;
-		const requiredFields = [
-			{ name: 'nama', label: 'Nama lengkap wajib diisi.' },
-			{ name: 'perusahaan', label: 'Nama perusahaan wajib diisi.' },
-			{ name: 'email', label: 'Masukkan alamat email yang valid.' },
-			{ name: 'hp', label: 'Masukkan nomor HP yang valid.' },
-			{ name: 'pelatihan', label: 'Judul pelatihan wajib diisi.' },
-			{ name: 'pesan', label: 'Pesan wajib diisi.' },
-		];
-
-		requiredFields.forEach((item) => {
-			const input = form.querySelector('[name="' + item.name + '"]');
+		let firstInvalid = null;
+		Object.keys(fieldRules).forEach((name) => {
+			const input = form.querySelector('[name="' + name + '"]');
 			if (!input) return;
-			clearFieldError(input);
-			const val = input.value.trim();
-
-			if (!val) {
-				setFieldError(item.name, item.label);
-				hasError = true;
-			} else if (item.name === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
-				setFieldError(item.name, item.label);
-				hasError = true;
-			} else if (item.name === 'hp' && val.replace(/\D+/g, '').length < 8) {
-				setFieldError(item.name, item.label);
-				hasError = true;
+			const ok = validateField(input, true);
+			if (!ok && !firstInvalid) {
+				firstInvalid = input;
 			}
 		});
 
-		if (hasError) {
+		if (firstInvalid) {
+			firstInvalid.focus();
+			if (window.fcToast) {
+				window.fcToast.show('error', 'Formulir Belum Lengkap', 'Mohon periksa kembali kolom yang ditandai merah.');
+			}
 			return;
 		}
 
@@ -170,17 +222,32 @@
 
 			if (payload.success) {
 				showAlert('success', payload.data.message);
+				if (window.fcToast) {
+					window.fcToast.show('success', 'Pendaftaran Berhasil (' + payload.data.code + ')', 'Tim konsultan kami akan segera menghubungi Anda.');
+				}
 				const pelatihanTitle = form.querySelector('[name="pelatihan"]').value;
 				form.reset();
+				form.querySelectorAll('.is-valid, .is-invalid').forEach((el) => el.classList.remove('is-valid', 'is-invalid'));
 				form.querySelector('[name="pelatihan"]').value = pelatihanTitle;
 			} else {
 				if (payload.data && payload.data.errors) {
-					Object.entries(payload.data.errors).forEach(([key, msg]) => setFieldError(key, msg));
+					Object.entries(payload.data.errors).forEach(([key, msg]) => {
+						const input = form.querySelector('[name="' + key + '"]');
+						if (input) setFieldState(input, msg, true);
+					});
 				}
-				showAlert('error', (payload.data && payload.data.message) || 'Gagal mengirim pendaftaran.');
+				const errMsg = (payload.data && payload.data.message) || 'Gagal mengirim pendaftaran.';
+				showAlert('error', errMsg);
+				if (window.fcToast) {
+					window.fcToast.show('error', 'Pendaftaran Gagal', errMsg);
+				}
 			}
 		} catch (err) {
-			showAlert('error', 'Terjadi kesalahan jaringan. Silakan coba beberapa saat lagi.');
+			const netMsg = 'Terjadi kesalahan jaringan. Silakan coba beberapa saat lagi.';
+			showAlert('error', netMsg);
+			if (window.fcToast) {
+				window.fcToast.show('error', 'Koneksi Bermasalah', netMsg);
+			}
 		} finally {
 			if (submitBtn) {
 				submitBtn.disabled = false;

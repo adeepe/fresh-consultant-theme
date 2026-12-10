@@ -148,6 +148,14 @@ $registration_url = fc_get_registration_page_url();
 	</div>
 </footer>
 
+<!-- Floating Toast Notifications Stack -->
+<div id="fc-toast-stack" class="fc-toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Back to Top Button -->
+<button type="button" id="fc-back-to-top" class="fc-back-to-top" aria-label="<?php esc_attr_e( 'Kembali ke atas', 'fresh-consultant' ); ?>">
+	<?php echo fc_icon( 'chevron-up' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+</button>
+
 <?php wp_footer(); ?>
 </body>
 </html>

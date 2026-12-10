@@ -82,6 +82,10 @@ while ( have_posts() ) :
 	?>
 
 <main id="primary" class="fc-single-main">
+	<div class="fc-reading-progress" aria-hidden="true">
+		<div class="fc-reading-progress__bar" id="fc-reading-progress-bar"></div>
+	</div>
+
 	<!-- Detail Hero -->
 	<section class="fc-detail-hero">
 		<div class="fc-container">
@@ -198,14 +202,16 @@ while ( have_posts() ) :
 										<?php echo fc_icon( 'chevron-down', 'fc-accordion__chevron' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									</button>
 									<div id="<?php echo esc_attr( $panel_id ); ?>" class="fc-accordion__panel">
-										<ul>
-											<?php foreach ( $group_items as $module_item ) : ?>
-												<li class="fc-checklist__item">
-													<?php echo fc_icon( 'check-circle', 'fc-checklist__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-													<span><?php echo esc_html( $module_item ); ?></span>
-												</li>
-											<?php endforeach; ?>
-										</ul>
+										<div class="fc-accordion__panel-inner">
+											<ul>
+												<?php foreach ( $group_items as $module_item ) : ?>
+													<li class="fc-checklist__item">
+														<?php echo fc_icon( 'check-circle', 'fc-checklist__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+														<span><?php echo esc_html( $module_item ); ?></span>
+													</li>
+												<?php endforeach; ?>
+											</ul>
+										</div>
 									</div>
 								</div>
 							<?php endforeach; ?>
