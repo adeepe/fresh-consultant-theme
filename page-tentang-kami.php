@@ -34,30 +34,28 @@ $registration_url = fc_get_registration_page_url();
 					<?php esc_html_e( 'PT Fresh Galang Mandiri (Fresh Consultant) menghadirkan program pelatihan sertifikasi resmi, workshop teknis, dan pendampingan sistem manajemen ISO bagi perusahaan di seluruh Indonesia.', 'fresh-consultant' ); ?>
 				</p>
 			</div>
+
+			<!-- Impact Stats (Frosted Liquid Glass inside Hero — zero seam line) -->
+			<div class="fc-stats-grid fc-stats-grid--hero">
+				<div class="fc-stat-card">
+					<div class="fc-stat-card__value">10+</div>
+					<div class="fc-stat-card__label"><?php esc_html_e( 'Tahun Pengalaman Industri', 'fresh-consultant' ); ?></div>
+				</div>
+				<div class="fc-stat-card">
+					<div class="fc-stat-card__value">30+</div>
+					<div class="fc-stat-card__label"><?php esc_html_e( 'Program Pelatihan Aktif', 'fresh-consultant' ); ?></div>
+				</div>
+				<div class="fc-stat-card">
+					<div class="fc-stat-card__value">500+</div>
+					<div class="fc-stat-card__label"><?php esc_html_e( 'Perusahaan & Instansi Mitra', 'fresh-consultant' ); ?></div>
+				</div>
+				<div class="fc-stat-card">
+					<div class="fc-stat-card__value">15.000+</div>
+					<div class="fc-stat-card__label"><?php esc_html_e( 'Peserta Tersertifikasi', 'fresh-consultant' ); ?></div>
+				</div>
+			</div>
 		</div>
 	</section>
-
-	<!-- Impact Stats -->
-	<div class="fc-container">
-		<div class="fc-stats-grid">
-			<div class="fc-stat-card">
-				<div class="fc-stat-card__value">10+</div>
-				<div class="fc-stat-card__label"><?php esc_html_e( 'Tahun Pengalaman Industri', 'fresh-consultant' ); ?></div>
-			</div>
-			<div class="fc-stat-card">
-				<div class="fc-stat-card__value">30+</div>
-				<div class="fc-stat-card__label"><?php esc_html_e( 'Program Pelatihan Aktif', 'fresh-consultant' ); ?></div>
-			</div>
-			<div class="fc-stat-card">
-				<div class="fc-stat-card__value">500+</div>
-				<div class="fc-stat-card__label"><?php esc_html_e( 'Perusahaan & Instansi Mitra', 'fresh-consultant' ); ?></div>
-			</div>
-			<div class="fc-stat-card">
-				<div class="fc-stat-card__value">15.000+</div>
-				<div class="fc-stat-card__label"><?php esc_html_e( 'Peserta Tersertifikasi', 'fresh-consultant' ); ?></div>
-			</div>
-		</div>
-	</div>
 
 	<!-- Company Overview -->
 	<section class="fc-page-section">
