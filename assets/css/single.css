@@ -1,0 +1,464 @@
+/**
+ * Single Pelatihan Detail Page Styles (Matches Design 1.2)
+ */
+
+/* ==========================================================================
+   DETAIL HERO
+   ========================================================================== */
+.fc-detail-hero {
+	background: linear-gradient(180deg, #f8fafd 0%, #ffffff 100%);
+	padding: 46px 0 44px;
+}
+
+.fc-detail-hero__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.92fr);
+	gap: 48px;
+	align-items: center;
+}
+
+.fc-detail-hero__title {
+	font-size: clamp(24px, 2.75vw, 34px);
+	font-weight: 800;
+	line-height: 1.26;
+	letter-spacing: -0.02em;
+	color: var(--fc-text);
+	margin-bottom: 18px;
+}
+
+.fc-detail-hero__cert-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 10px;
+	padding: 11px 16px;
+	border-radius: 10px;
+	background-color: var(--fc-primary-soft);
+	color: var(--fc-primary);
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1.45;
+	margin-bottom: 24px;
+}
+
+.fc-detail-hero__cert-badge svg {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+}
+
+.fc-detail-hero__actions {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+/* Hero Right Framed Image with Dots + Blue Accent */
+.fc-detail-hero__visual {
+	position: relative;
+	padding: 20px 16px 16px 26px;
+}
+
+.fc-detail-hero__dots {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 148px;
+	height: 148px;
+	color: #cbd5e1;
+	z-index: 1;
+	pointer-events: none;
+}
+
+.fc-detail-hero__accent-box {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 58%;
+	height: 58%;
+	border-radius: 18px;
+	background: linear-gradient(135deg, #2168cf 0%, #144998 100%);
+	z-index: 1;
+	pointer-events: none;
+}
+
+.fc-detail-hero__img-wrap {
+	position: relative;
+	z-index: 2;
+	border-radius: 16px;
+	overflow: hidden;
+	aspect-ratio: 16 / 10;
+	background-color: #e2e8f0;
+	box-shadow: 0 14px 34px rgba(15, 23, 42, 0.12);
+}
+
+.fc-detail-hero__img-wrap img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* ==========================================================================
+   META INFO STRIP (Tanggal | Metode | Kota)
+   ========================================================================== */
+.fc-detail-meta-strip {
+	background-color: #f4f7fb;
+	border-top: 1px solid var(--fc-border-soft);
+	border-bottom: 1px solid var(--fc-border-soft);
+	padding: 20px 0;
+}
+
+.fc-detail-meta-strip__list {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 28px 72px;
+}
+
+.fc-detail-meta-item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 6px;
+	min-width: 110px;
+}
+
+.fc-detail-meta-item__icon {
+	color: #334155;
+	width: 20px;
+	height: 20px;
+}
+
+.fc-detail-meta-item__text {
+	font-size: 13px;
+	font-weight: 500;
+	color: #334155;
+}
+
+/* ==========================================================================
+   STICKY ANCHOR TABS BAR
+   ========================================================================== */
+.fc-detail-tabs {
+	position: sticky;
+	top: var(--fc-header-h);
+	z-index: 40;
+	background-color: #ffffff;
+	border-bottom: 1px solid var(--fc-border);
+}
+
+.admin-bar .fc-detail-tabs {
+	top: calc(var(--fc-header-h) + 32px);
+}
+
+.fc-detail-tabs__nav {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.fc-detail-tabs__nav::-webkit-scrollbar {
+	display: none;
+}
+
+.fc-detail-tab {
+	position: relative;
+	padding: 16px 2px;
+	font-size: 13.5px;
+	font-weight: 500;
+	color: var(--fc-text-secondary);
+	white-space: nowrap;
+	transition: color var(--fc-transition);
+}
+
+.fc-detail-tab:hover {
+	color: var(--fc-primary);
+}
+
+.fc-detail-tab.is-active {
+	color: var(--fc-primary);
+	font-weight: 700;
+}
+
+.fc-detail-tab.is-active::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2.5px;
+	border-radius: 99px 99px 0 0;
+	background-color: var(--fc-primary);
+}
+
+/* ==========================================================================
+   TWO-COLUMN BODY & SECTIONS
+   ========================================================================== */
+.fc-detail-body {
+	padding: 46px 0 76px;
+	background-color: #ffffff;
+}
+
+.fc-detail-body__grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 365px;
+	gap: 44px;
+	align-items: start;
+}
+
+.fc-detail-content {
+	display: flex;
+	flex-direction: column;
+	gap: 42px;
+}
+
+.fc-detail-section {
+	scroll-margin-top: 156px;
+}
+
+.fc-detail-section__title {
+	font-size: clamp(20px, 2vw, 24px);
+	font-weight: 700;
+	color: var(--fc-text);
+	letter-spacing: -0.015em;
+	margin-bottom: 18px;
+}
+
+.fc-detail-prose {
+	font-size: 14.5px;
+	line-height: 1.8;
+	color: var(--fc-text-secondary);
+}
+
+.fc-detail-prose p + p {
+	margin-top: 14px;
+}
+
+/* Accordion Kurikulum */
+.fc-accordion-stack {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+}
+
+.fc-accordion {
+	border: 1px solid var(--fc-border-soft);
+	border-radius: var(--fc-radius-md);
+	overflow: hidden;
+	background-color: #fafbfd;
+}
+
+.fc-accordion__trigger {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 15px 20px;
+	background-color: #f3f5f8;
+	text-align: left;
+	font-size: 14.5px;
+	font-weight: 700;
+	color: var(--fc-text);
+	transition: background-color var(--fc-transition);
+}
+
+.fc-accordion__trigger:hover {
+	background-color: #ebeef3;
+}
+
+.fc-accordion__chevron {
+	width: 18px;
+	height: 18px;
+	color: #334155;
+	flex-shrink: 0;
+	transition: transform 0.22s ease;
+}
+
+.fc-accordion.is-open .fc-accordion__chevron {
+	transform: rotate(180deg);
+}
+
+.fc-accordion__panel {
+	display: none;
+}
+
+.fc-accordion.is-open .fc-accordion__panel {
+	display: block;
+}
+
+/* Checklist Card (used in Accordion, Persyaratan, Fasilitas, Training Method) */
+.fc-checklist-card {
+	background-color: #fafbfd;
+	border: 1px solid var(--fc-border-soft);
+	border-radius: var(--fc-radius-md);
+	overflow: hidden;
+}
+
+.fc-checklist__item {
+	display: flex;
+	align-items: flex-start;
+	gap: 11px;
+	padding: 13px 20px;
+	font-size: 13.5px;
+	line-height: 1.55;
+	color: #334155;
+	border-top: 1px solid var(--fc-border-soft);
+}
+
+.fc-checklist-card .fc-checklist__item:first-child {
+	border-top: none;
+}
+
+.fc-checklist__icon {
+	width: 17px;
+	height: 17px;
+	color: #475569;
+	flex-shrink: 0;
+	margin-top: 2px;
+}
+
+/* Schedule Table */
+.fc-schedule-table-wrap {
+	border: 1px solid var(--fc-border);
+	border-radius: var(--fc-radius-md);
+	overflow-x: auto;
+	background-color: #ffffff;
+}
+
+.fc-schedule-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+	min-width: 440px;
+}
+
+.fc-schedule-table thead {
+	background-color: #0b1730;
+	color: #ffffff;
+}
+
+.fc-schedule-table th {
+	padding: 14px 20px;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.fc-schedule-table td {
+	padding: 16px 20px;
+	font-size: 13.5px;
+	color: var(--fc-text-secondary);
+	border-top: 1px solid var(--fc-border-soft);
+}
+
+.fc-schedule-table td:first-child {
+	font-weight: 700;
+	color: var(--fc-text);
+}
+
+/* ==========================================================================
+   STICKY SIDEBAR REGISTRATION FORM
+   ========================================================================== */
+.fc-sidebar-form-card {
+	position: sticky;
+	top: calc(var(--fc-header-h) + 72px);
+	background-color: #ffffff;
+	border: 1px solid var(--fc-border-soft);
+	border-radius: var(--fc-radius-lg);
+	box-shadow: var(--fc-shadow-card);
+	padding: 24px;
+}
+
+.admin-bar .fc-sidebar-form-card {
+	top: calc(var(--fc-header-h) + 104px);
+}
+
+.fc-sidebar-form {
+	display: flex;
+	flex-direction: column;
+	gap: 15px;
+}
+
+.fc-sidebar-form__footer-note {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid var(--fc-border-soft);
+	font-size: 12.5px;
+	color: var(--fc-text-secondary);
+	text-align: center;
+}
+
+.fc-sidebar-form__footer-note a {
+	color: var(--fc-primary);
+	font-weight: 600;
+}
+
+.fc-sidebar-form__footer-note a:hover {
+	text-decoration: underline;
+}
+
+/* ==========================================================================
+   RELATED TRAININGS SECTION
+   ========================================================================== */
+.fc-related-section {
+	background-color: #f3f6fb;
+	padding: 58px 0 72px;
+}
+
+.fc-related-section__title {
+	font-size: clamp(22px, 2.3vw, 28px);
+	font-weight: 700;
+	color: var(--fc-text);
+	letter-spacing: -0.02em;
+	margin-bottom: 28px;
+}
+
+/* ==========================================================================
+   RESPONSIVE SINGLE PAGE
+   ========================================================================== */
+@media (max-width: 1024px) {
+	.fc-detail-hero__grid {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+
+	.fc-detail-body__grid {
+		grid-template-columns: 1fr;
+		gap: 36px;
+	}
+
+	.fc-sidebar-form-card {
+		position: static;
+	}
+}
+
+@media (max-width: 920px) {
+	.fc-detail-tabs {
+		top: 68px;
+	}
+
+	.admin-bar .fc-detail-tabs {
+		top: 68px;
+	}
+}
+
+@media (max-width: 640px) {
+	.fc-detail-hero {
+		padding: 32px 0 36px;
+	}
+
+	.fc-detail-meta-strip__list {
+		justify-content: space-between;
+		gap: 18px;
+	}
+
+	.fc-detail-meta-item {
+		min-width: auto;
+	}
+
+	.fc-detail-tabs__nav {
+		gap: 20px;
+	}
+}
