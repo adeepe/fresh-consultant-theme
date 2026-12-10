@@ -136,6 +136,37 @@ function fc_get_registration_page_url( $pelatihan_title = '' ) {
 }
 
 /**
+ * Return URL of a theme corporate page by slug or template filename.
+ *
+ * @param string $slug          Page slug (e.g. 'tentang-kami').
+ * @param string $template_file Optional page template filename.
+ * @return string
+ */
+function fc_get_page_url( $slug, $template_file = '' ) {
+	$url  = home_url( '/' . trim( $slug, '/' ) . '/' );
+	$page = get_page_by_path( $slug );
+
+	if ( ! $page && '' !== $template_file ) {
+		$pages = get_pages(
+			array(
+				'meta_key'   => '_wp_page_template',
+				'meta_value' => $template_file,
+				'number'     => 1,
+			)
+		);
+		if ( ! empty( $pages ) ) {
+			$page = $pages[0];
+		}
+	}
+
+	if ( $page instanceof WP_Post ) {
+		$url = get_permalink( $page->ID );
+	}
+
+	return $url;
+}
+
+/**
  * Return URL of the main Program Pelatihan listing page.
  *
  * @return string
@@ -244,11 +275,17 @@ function fc_is_transparent_header() {
 function fc_fallback_primary_menu() {
 	$archive_url      = fc_get_archive_page_url();
 	$registration_url = fc_get_registration_page_url();
+	$tentang_url      = fc_get_page_url( 'tentang-kami', 'page-tentang-kami.php' );
+	$artikel_url      = fc_get_page_url( 'artikel', 'page-artikel.php' );
+	$aktivitas_url    = fc_get_page_url( 'aktivitas', 'page-aktivitas.php' );
 	$sertifikasi_url  = add_query_arg( 'sertifikasi', 'sertifikasi', $archive_url );
 	$non_sert_url     = add_query_arg( 'sertifikasi', 'non-sertifikasi', $archive_url );
 
 	$is_home         = is_front_page() || is_home();
+	$is_tentang      = is_page_template( 'page-tentang-kami.php' ) || is_page( 'tentang-kami' );
 	$is_pelatihan    = is_post_type_archive( 'pelatihan' ) || is_singular( 'pelatihan' ) || is_tax( array( 'kategori_pelatihan', 'metode_pelatihan', 'jenis_sertifikasi', 'lokasi_pelatihan' ) );
+	$is_artikel      = is_page_template( 'page-artikel.php' ) || is_page( 'artikel' );
+	$is_aktivitas    = is_page_template( 'page-aktivitas.php' ) || is_page( 'aktivitas' );
 	$is_registration = is_page_template( 'page-pendaftaran.php' ) || is_page( 'pendaftaran-pelatihan' );
 	?>
 	<ul class="fc-nav__list">
@@ -258,7 +295,7 @@ function fc_fallback_primary_menu() {
 			</a>
 		</li>
 		<li class="fc-nav__item">
-			<a class="fc-nav__link" href="<?php echo esc_url( home_url( '/#tentang-kami' ) ); ?>">
+			<a class="fc-nav__link<?php echo $is_tentang ? ' is-active' : ''; ?>" href="<?php echo esc_url( $tentang_url ); ?>"<?php echo $is_tentang ? ' aria-current="page"' : ''; ?>>
 				<?php esc_html_e( 'Tentang Kami', 'fresh-consultant' ); ?>
 			</a>
 		</li>
@@ -283,12 +320,12 @@ function fc_fallback_primary_menu() {
 			</ul>
 		</li>
 		<li class="fc-nav__item">
-			<a class="fc-nav__link" href="<?php echo esc_url( home_url( '/#artikel' ) ); ?>">
+			<a class="fc-nav__link<?php echo $is_artikel ? ' is-active' : ''; ?>" href="<?php echo esc_url( $artikel_url ); ?>"<?php echo $is_artikel ? ' aria-current="page"' : ''; ?>>
 				<?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?>
 			</a>
 		</li>
 		<li class="fc-nav__item">
-			<a class="fc-nav__link" href="<?php echo esc_url( home_url( '/#aktivitas' ) ); ?>">
+			<a class="fc-nav__link<?php echo $is_aktivitas ? ' is-active' : ''; ?>" href="<?php echo esc_url( $aktivitas_url ); ?>"<?php echo $is_aktivitas ? ' aria-current="page"' : ''; ?>>
 				<?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?>
 			</a>
 		</li>

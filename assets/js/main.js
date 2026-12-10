@@ -152,7 +152,7 @@
 	window.fcToast = { show: showToast };
 
 	// 6. Scroll Reveal Observer (for sections and cards).
-	const revealTargets = document.querySelectorAll('.fc-detail-section, .fc-related-section, .fc-catalog-section .fc-section-header');
+	const revealTargets = document.querySelectorAll('.fc-detail-section, .fc-related-section, .fc-catalog-section .fc-section-header, .fc-vm-card, .fc-feature-card, .fc-cred-card, .fc-cta-banner');
 	if ('IntersectionObserver' in window && revealTargets.length > 0) {
 		revealTargets.forEach((el) => el.classList.add('fc-reveal'));
 		const revealObserver = new IntersectionObserver(

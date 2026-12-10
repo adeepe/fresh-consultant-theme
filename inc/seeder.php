@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FC_SEED_VERSION', '1.0.0' );
+define( 'FC_SEED_VERSION', '1.1.0' );
 
 /**
  * Ensure default taxonomy terms exist.
@@ -54,30 +54,53 @@ function fc_seed_taxonomies() {
 }
 
 /**
- * Ensure the multi-step registration WordPress page exists.
+ * Ensure all core theme WordPress pages exist and are assigned their templates.
  */
-function fc_seed_registration_page() {
-	$existing = get_page_by_path( 'pendaftaran-pelatihan' );
-	if ( $existing instanceof WP_Post ) {
-		update_post_meta( $existing->ID, '_wp_page_template', 'page-pendaftaran.php' );
-		return $existing->ID;
-	}
-
-	$page_id = wp_insert_post(
+function fc_seed_theme_pages() {
+	$pages = array(
 		array(
-			'post_title'   => 'Pendaftaran Pelatihan',
-			'post_name'    => 'pendaftaran-pelatihan',
-			'post_status'  => 'publish',
-			'post_type'    => 'page',
-			'post_content' => '',
-		)
+			'slug'     => 'pendaftaran-pelatihan',
+			'title'    => 'Pendaftaran Pelatihan',
+			'template' => 'page-pendaftaran.php',
+		),
+		array(
+			'slug'     => 'tentang-kami',
+			'title'    => 'Tentang Kami',
+			'template' => 'page-tentang-kami.php',
+		),
+		array(
+			'slug'     => 'artikel',
+			'title'    => 'Artikel',
+			'template' => 'page-artikel.php',
+		),
+		array(
+			'slug'     => 'aktivitas',
+			'title'    => 'Aktivitas',
+			'template' => 'page-aktivitas.php',
+		),
 	);
 
-	if ( $page_id && ! is_wp_error( $page_id ) ) {
-		update_post_meta( $page_id, '_wp_page_template', 'page-pendaftaran.php' );
-	}
+	foreach ( $pages as $item ) {
+		$existing = get_page_by_path( $item['slug'] );
+		if ( $existing instanceof WP_Post ) {
+			update_post_meta( $existing->ID, '_wp_page_template', $item['template'] );
+			continue;
+		}
 
-	return $page_id;
+		$page_id = wp_insert_post(
+			array(
+				'post_title'   => $item['title'],
+				'post_name'    => $item['slug'],
+				'post_status'  => 'publish',
+				'post_type'    => 'page',
+				'post_content' => '',
+			)
+		);
+
+		if ( $page_id && ! is_wp_error( $page_id ) ) {
+			update_post_meta( $page_id, '_wp_page_template', $item['template'] );
+		}
+	}
 }
 
 /**
@@ -626,7 +649,7 @@ function fc_get_sample_trainings() {
  */
 function fc_run_seeder() {
 	fc_seed_taxonomies();
-	fc_seed_registration_page();
+	fc_seed_theme_pages();
 
 	$created   = 0;
 	$skipped   = 0;

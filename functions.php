@@ -190,6 +190,27 @@ function fc_enqueue_assets() {
 			)
 		);
 	}
+
+	// Secondary corporate pages (Tentang Kami, Artikel, Aktivitas).
+	$is_corporate_page = is_page_template( array( 'page-tentang-kami.php', 'page-artikel.php', 'page-aktivitas.php' ) )
+		|| is_page( array( 'tentang-kami', 'artikel', 'aktivitas' ) );
+
+	if ( $is_corporate_page ) {
+		wp_enqueue_style(
+			'fc-pages',
+			FC_THEME_URI . '/assets/css/pages.css',
+			array( 'fc-layout', 'fc-animations' ),
+			FC_THEME_VERSION
+		);
+
+		wp_enqueue_script(
+			'fc-pages-script',
+			FC_THEME_URI . '/assets/js/pages.js',
+			array( 'fc-main' ),
+			FC_THEME_VERSION,
+			true
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'fc_enqueue_assets' );
 

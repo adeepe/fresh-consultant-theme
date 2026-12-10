@@ -40,6 +40,12 @@ Custom WordPress theme murni (**PHP + Vanilla CSS + Vanilla JS**, tanpa plugin t
 - **Animasi Masuk & Scroll-Reveal**: hero entrance animation, *IntersectionObserver* scroll-reveal, stagger animasi kartu pelatihan, sweep loading bar saat AJAX filter bekerja, serta dukungan penuh `@media (prefers-reduced-motion: reduce)`.
 - **Transisi UI Halus**: transisi buka/tutup accordion kurikulum berbasis `CSS Grid` (`grid-template-rows: 0fr → 1fr`), transisi geser kanan/kiri antar-langkah wizard, animasi *stroke-draw* ikon centang sukses, **Reading Progress Bar** di halaman detail, dan tombol melayang **Back to Top**.
 
+### 5. Halaman Navigasi Lengkap (Zero Dead Links)
+- **Tentang Kami (`/tentang-kami/`, `page-tentang-kami.php`)**: Profil perusahaan PT Fresh Galang Mandiri, statistik dampak, Visi & Misi, 4 keunggulan layanan, legalitas & akreditasi (ALPK3, ISO 9001:2015, ISO 45001:2018), serta CTA ke program pelatihan.
+- **Artikel (`/artikel/`, `page-artikel.php`)**: 6 artikel wawasan K3/regulasi/ISO lengkap dengan filter kategori interaktif dan **Article Reader Modal** sehingga setiap artikel dapat dibaca utuh.
+- **Aktivitas (`/aktivitas/`, `page-aktivitas.php`)**: 6 dokumentasi pelatihan praktik lapangan, in-house training, dan seminar ISO lengkap dengan filter jenis aktivitas dan **Lightbox Modal**.
+- Seluruh halaman dibuat otomatis oleh auto-seeder (`inc/seeder.php`) dan terhubung penuh di navbar maupun footer.
+
 ---
 
 ## Arsitektur Native WordPress (Zero Plugin Dependency)
@@ -68,6 +74,9 @@ fresh-consultant-theme/
 ├── taxonomy.php
 ├── single-pelatihan.php
 ├── page-pendaftaran.php
+├── page-tentang-kami.php
+├── page-artikel.php
+├── page-aktivitas.php
 ├── page.php
 ├── index.php
 ├── 404.php
@@ -88,12 +97,14 @@ fresh-consultant-theme/
     │   ├── animations.css
     │   ├── archive.css
     │   ├── single.css
-    │   └── registration.css
+    │   ├── registration.css
+    │   └── pages.css
     ├── js/
     │   ├── main.js
     │   ├── archive-filter.js
     │   ├── single-pelatihan.js
-    │   └── registration-wizard.js
+    │   ├── registration-wizard.js
+    │   └── pages.js
     └── images/
 ```
 

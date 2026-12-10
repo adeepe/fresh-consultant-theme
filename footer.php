@@ -11,6 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $registration_url = fc_get_registration_page_url();
+$tentang_url      = fc_get_page_url( 'tentang-kami', 'page-tentang-kami.php' );
+$artikel_url      = fc_get_page_url( 'artikel', 'page-artikel.php' );
+$aktivitas_url    = fc_get_page_url( 'aktivitas', 'page-aktivitas.php' );
 ?>
 <footer class="fc-footer">
 	<div class="fc-container">
@@ -85,10 +88,10 @@ $registration_url = fc_get_registration_page_url();
 					?>
 					<ul class="fc-footer__nav">
 						<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Beranda', 'fresh-consultant' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/#tentang-kami' ) ); ?>"><?php esc_html_e( 'Tentang Kami', 'fresh-consultant' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $tentang_url ); ?>"><?php esc_html_e( 'Tentang Kami', 'fresh-consultant' ); ?></a></li>
 						<li><a href="<?php echo esc_url( $registration_url ); ?>"><?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/#artikel' ) ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
-						<li><a href="<?php echo esc_url( home_url( '/#aktivitas' ) ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $artikel_url ); ?>"><?php esc_html_e( 'Artikel', 'fresh-consultant' ); ?></a></li>
+						<li><a href="<?php echo esc_url( $aktivitas_url ); ?>"><?php esc_html_e( 'Aktivitas', 'fresh-consultant' ); ?></a></li>
 					</ul>
 					<?php
 				}
