@@ -181,4 +181,61 @@
 			window.scrollTo({ top: 0, behavior: 'smooth' });
 		});
 	}
+
+	// 8. Smooth Cross-Page Navigation Feedback & Hover Prefetch.
+	const routeProgress = document.getElementById('fc-route-progress');
+	const prefetchedUrls = new Set();
+
+	function isInternalPageLink(anchor) {
+		if (!anchor || !anchor.href) return false;
+		if (anchor.target && anchor.target !== '_self') return false;
+		if (anchor.hasAttribute('download')) return false;
+		if (anchor.getAttribute('href').startsWith('#')) return false;
+		try {
+			const url = new URL(anchor.href, window.location.origin);
+			if (url.origin !== window.location.origin) return false;
+			if (url.pathname.startsWith('/wp-admin') || url.pathname.startsWith('/wp-login')) return false;
+			return url.href !== window.location.href;
+		} catch (e) {
+			return false;
+		}
+	}
+
+	function prefetchUrl(href) {
+		if (prefetchedUrls.has(href)) return;
+		prefetchedUrls.add(href);
+		const link = document.createElement('link');
+		link.rel = 'prefetch';
+		link.href = href;
+		link.as = 'document';
+		document.head.appendChild(link);
+	}
+
+	// Prefetch navbar and footer tabs on hover/touch for near-instant switching.
+	document.querySelectorAll('.fc-header a, .fc-footer a').forEach((anchor) => {
+		if (!isInternalPageLink(anchor)) return;
+		anchor.addEventListener('pointerenter', () => prefetchUrl(anchor.href), { passive: true });
+	});
+
+	// Show sleek top route progress bar when navigating between pages.
+	document.addEventListener('click', (event) => {
+		if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+			return;
+		}
+		const anchor = event.target.closest('a');
+		if (!isInternalPageLink(anchor)) return;
+
+		if (routeProgress) {
+			routeProgress.classList.add('is-active');
+		}
+		document.body.classList.add('is-navigating');
+	});
+
+	// Reset transition state cleanly when returning via browser Back/Forward cache.
+	window.addEventListener('pageshow', () => {
+		document.body.classList.remove('is-navigating');
+		if (routeProgress) {
+			routeProgress.classList.remove('is-active');
+		}
+	});
 })();

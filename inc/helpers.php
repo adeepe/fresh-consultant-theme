@@ -259,14 +259,13 @@ function fc_render_pagination( $current_page, $max_pages, $section_key = 'sertif
 
 /**
  * Determine whether current page uses the transparent hero header variant.
+ * Returns false across all templates to keep the color logo and sticky white
+ * header uniform and flicker-free during cross-page tab navigation.
  *
  * @return bool
  */
 function fc_is_transparent_header() {
-	return is_front_page()
-		|| is_home()
-		|| is_post_type_archive( 'pelatihan' )
-		|| is_tax( array( 'kategori_pelatihan', 'metode_pelatihan', 'jenis_sertifikasi', 'lokasi_pelatihan' ) );
+	return false;
 }
 
 /**
@@ -300,7 +299,7 @@ function fc_fallback_primary_menu() {
 			</a>
 		</li>
 		<li class="fc-nav__item fc-nav__item--has-dropdown">
-			<button type="button" class="fc-nav__link fc-nav__dropdown-toggle<?php echo ( $is_pelatihan || $is_home ) ? ' is-active' : ''; ?>" aria-expanded="false">
+			<button type="button" class="fc-nav__link fc-nav__dropdown-toggle<?php echo $is_pelatihan ? ' is-active' : ''; ?>" aria-expanded="false">
 				<span><?php esc_html_e( 'Pelatihan', 'fresh-consultant' ); ?></span>
 				<?php echo fc_icon( 'chevron-down', 'fc-nav__chevron' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</button>

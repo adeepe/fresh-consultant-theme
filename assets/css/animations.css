@@ -4,6 +4,69 @@
  */
 
 /* ==========================================================================
+   CROSS-DOCUMENT VIEW TRANSITIONS & SMOOTH PAGE NAVIGATION
+   ========================================================================== */
+@view-transition {
+	navigation: auto;
+}
+
+@keyframes fc-page-enter {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@keyframes fc-vt-out {
+	from {
+		opacity: 1;
+		transform: translateY(0);
+	}
+	to {
+		opacity: 0;
+		transform: translateY(-6px);
+	}
+}
+
+@keyframes fc-vt-in {
+	from {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+main#primary {
+	view-transition-name: fc-page-content;
+	animation: fc-page-enter 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+	transition: opacity 0.16s ease;
+}
+
+body.is-navigating main#primary {
+	opacity: 0.72;
+}
+
+::view-transition-old(fc-site-header),
+::view-transition-new(fc-site-header) {
+	animation: none;
+}
+
+::view-transition-old(fc-page-content) {
+	animation: fc-vt-out 0.16s ease forwards;
+}
+
+::view-transition-new(fc-page-content) {
+	animation: fc-vt-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ==========================================================================
    HERO ENTRANCE ANIMATIONS
    ========================================================================== */
 @keyframes fc-fade-up {

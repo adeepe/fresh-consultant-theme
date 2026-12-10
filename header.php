@@ -97,6 +97,10 @@ $registration_url = fc_get_registration_page_url();
 			</a>
 		</div>
 	</div>
+
+	<div id="fc-route-progress" class="fc-route-progress" aria-hidden="true">
+		<div class="fc-route-progress__bar"></div>
+	</div>
 </header>
 
 <?php get_template_part( 'template-parts/site-search-modal' ); ?>

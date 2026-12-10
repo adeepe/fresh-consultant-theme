@@ -7,13 +7,13 @@
    ========================================================================== */
 .fc-archive-hero {
 	position: relative;
-	min-height: 490px;
+	min-height: 410px;
 	display: flex;
 	align-items: center;
 	background-color: var(--fc-navy);
 	background-size: cover;
 	background-position: center 24%;
-	padding: 136px 0 88px;
+	padding: 84px 0 88px;
 	overflow: hidden;
 }
 
@@ -471,8 +471,8 @@
 
 @media (max-width: 720px) {
 	.fc-archive-hero {
-		min-height: 380px;
-		padding: 112px 0 64px;
+		min-height: 320px;
+		padding: 64px 0 64px;
 	}
 
 	.fc-search-row {

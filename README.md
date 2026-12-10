@@ -179,6 +179,8 @@ Sesuai ketentuan pengerjaan, berikut rincian penggunaan bantuan AI dan penyesuai
   - Merancang alur lengkap **Langkah 2 (Data Kontak & PIC)** dan **Langkah 3 (Preferensi Jadwal & Ringkasan Konfirmasi)** pada wizard pendaftaran karena referensi hanya menampilkan Langkah 1.
   - Mengonversi logo CorelDRAW (`UTF-16`) menjadi versi putih `UTF-8` (`logo_white.svg`) agar tampil tajam di hero gelap & footer.
 - **Integrasi alur antar-halaman & pengujian lokal**:
+  - **Menyeragamkan header & logo di seluruh halaman**: mengubah seluruh halaman agar konsisten memakai sticky white header dengan `logo_color.svg` (tidak lagi berganti-ganti putih/berwarna saat pindah tab) serta merapikan indikator tab aktif tunggal dengan garis bawah animasi tanpa layout shift.
+  - **Transisi perpindahan tab yang lebih mulus**: menambahkan CSS Cross-Document View Transitions (`@view-transition`), menjaga header tetap stabil saat konten utama cross-fade, dilengkapi top route progress bar dan hover-prefetch.
   - Memperbaiki header deklarasi XML pada `assets/images/logo_color.svg` (`UTF-16` → `UTF-8`) agar logo ter-render konsisten di Safari dan Firefox.
   - Menyesuaikan offset sticky header & anchor tabs untuk `.admin-bar` pada breakpoint desktop, tablet, dan mobile (`<= 920px`, `<= 782px`, `<= 600px`).
   - Memperbaiki inisialisasi state pagination dari query URL (`page_sert`/`page_non`), menambahkan listener clear search, serta menampilkan badge jumlah program per section.
