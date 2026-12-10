@@ -123,6 +123,8 @@ Sesuai ketentuan pengerjaan, berikut rincian penggunaan bantuan AI dan penyesuai
   - Merancang alur lengkap **Langkah 2 (Data Kontak & PIC)** dan **Langkah 3 (Preferensi Jadwal & Ringkasan Konfirmasi)** pada wizard pendaftaran karena referensi hanya menampilkan Langkah 1.
   - Mengonversi logo CorelDRAW (`UTF-16`) menjadi versi putih `UTF-8` (`logo_white.svg`) agar tampil tajam di hero gelap & footer.
 - **Integrasi alur antar-halaman & pengujian lokal**:
-  - Menghubungkan tombol CTA halaman Detail Pelatihan langsung ke halaman Pendaftaran dengan parameter `?pelatihan=` untuk pre-fill otomatis.
-  - Memastikan setiap form (sidebar & multi-step) menyimpan data terstruktur ke dashboard admin WordPress (`Pendaftaran`).
-  - *(Silakan lengkapi catatan penyesuaian visual/fungsional tambahan setelah Anda menguji langsung di LocalWP sebelum submit!)*
+  - Memperbaiki header deklarasi XML pada `assets/images/logo_color.svg` (`UTF-16` → `UTF-8`) agar logo ter-render konsisten di Safari dan Firefox.
+  - Menyesuaikan offset sticky header & anchor tabs untuk `.admin-bar` pada breakpoint desktop, tablet, dan mobile (`<= 920px`, `<= 782px`, `<= 600px`).
+  - Memperbaiki inisialisasi state pagination dari query URL (`page_sert`/`page_non`), menambahkan listener clear search, serta menampilkan badge jumlah program per section.
+  - Menambahkan kompatibilitas CSS untuk WordPress Custom Menu (`.menu-item-has-children` / `.sub-menu`), skip-to-content link aksesibilitas, validasi server-side `metode` pada wizard Langkah 3, serta auto `flush_rewrite_rules()` saat first-boot seeder.
+  - Menghubungkan tombol CTA halaman Detail Pelatihan langsung ke halaman Pendaftaran dengan parameter `?pelatihan=` untuk pre-fill otomatis dan menyimpan seluruh pendaftaran ke CPT `pendaftaran` di WP Admin.

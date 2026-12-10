@@ -216,6 +216,9 @@ function fc_ajax_submit_registration() {
 	if ( 'sidebar' === $source && '' === $pesan ) {
 		$errors['pesan'] = __( 'Pesan wajib diisi.', 'fresh-consultant' );
 	}
+	if ( 'wizard' === $source && '' === $metode ) {
+		$errors['metode'] = __( 'Metode pelatihan wajib dipilih.', 'fresh-consultant' );
+	}
 
 	if ( ! empty( $errors ) ) {
 		wp_send_json_error(

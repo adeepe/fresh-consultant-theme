@@ -709,6 +709,7 @@ function fc_maybe_auto_seed() {
 	}
 
 	fc_run_seeder();
+	flush_rewrite_rules( false );
 }
 add_action( 'after_switch_theme', 'fc_run_seeder', 20 );
 add_action( 'init', 'fc_maybe_auto_seed', 30 );

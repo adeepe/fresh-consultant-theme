@@ -165,7 +165,20 @@ $hero_bg = FC_THEME_URI . '/assets/images/hero-pelatihan.jpg';
 	<!-- Section 1: Sertifikasi -->
 	<section id="fc-section-sertifikasi" class="fc-catalog-section<?php echo ! $show_sert ? ' is-hidden' : ''; ?>">
 		<div class="fc-container">
-			<h2 class="fc-section-heading"><?php esc_html_e( 'Sertifikasi', 'fresh-consultant' ); ?></h2>
+			<div class="fc-section-header">
+				<h2 class="fc-section-heading"><?php esc_html_e( 'Sertifikasi', 'fresh-consultant' ); ?></h2>
+				<span id="fc-count-sertifikasi" class="fc-section-count">
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %d: number of programs */
+							__( '%d Program', 'fresh-consultant' ),
+							(int) $sert_query->found_posts
+						)
+					);
+					?>
+				</span>
+			</div>
 			<div id="fc-content-sertifikasi">
 				<?php
 				echo fc_render_archive_section_inner( $sert_query, 'sertifikasi', $filters['page_sert'], $filters ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
@@ -183,7 +196,20 @@ $hero_bg = FC_THEME_URI . '/assets/images/hero-pelatihan.jpg';
 		</svg>
 
 		<div class="fc-container">
-			<h2 class="fc-section-heading"><?php esc_html_e( 'Non Sertifikasi', 'fresh-consultant' ); ?></h2>
+			<div class="fc-section-header">
+				<h2 class="fc-section-heading"><?php esc_html_e( 'Non Sertifikasi', 'fresh-consultant' ); ?></h2>
+				<span id="fc-count-non-sertifikasi" class="fc-section-count">
+					<?php
+					echo esc_html(
+						sprintf(
+							/* translators: %d: number of programs */
+							__( '%d Program', 'fresh-consultant' ),
+							(int) $non_query->found_posts
+						)
+					);
+					?>
+				</span>
+			</div>
 			<div id="fc-content-non-sertifikasi">
 				<?php
 				echo fc_render_archive_section_inner( $non_query, 'non-sertifikasi', $filters['page_non'], $filters ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped

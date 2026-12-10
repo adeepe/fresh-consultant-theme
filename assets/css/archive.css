@@ -220,12 +220,35 @@
 	z-index: 2;
 }
 
+.fc-section-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	margin-bottom: 28px;
+}
+
 .fc-section-heading {
 	font-size: clamp(24px, 2.5vw, 30px);
 	font-weight: 700;
 	color: var(--fc-text);
 	letter-spacing: -0.02em;
-	margin-bottom: 28px;
+}
+
+.fc-section-count {
+	display: inline-flex;
+	align-items: center;
+	padding: 5px 14px;
+	border-radius: var(--fc-radius-pill);
+	background-color: #f1f5f9;
+	color: var(--fc-text-secondary);
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+.fc-catalog-section--tinted .fc-section-count {
+	background-color: rgba(255, 255, 255, 0.85);
 }
 
 /* ==========================================================================

@@ -17,6 +17,9 @@
 	const searchInput = document.getElementById('fc-archive-search-input');
 	const selects = filterForm.querySelectorAll('select[data-fc-filter]');
 	const resetBtn = document.getElementById('fc-filter-reset-btn');
+	const sertCountEl = document.getElementById('fc-count-sertifikasi');
+	const nonCountEl = document.getElementById('fc-count-non-sertifikasi');
+	const initialParams = new URLSearchParams(window.location.search);
 
 	const state = {
 		q: searchInput ? searchInput.value.trim() : '',
@@ -25,8 +28,8 @@
 		sertifikasi: getSelectVal('sertifikasi'),
 		lokasi: getSelectVal('lokasi'),
 		sort: getSelectVal('sort') || 'terbaru',
-		page_sert: 1,
-		page_non: 1,
+		page_sert: Math.max(1, parseInt(initialParams.get('page_sert') || '1', 10) || 1),
+		page_non: Math.max(1, parseInt(initialParams.get('page_non') || '1', 10) || 1),
 	};
 
 	let abortController = null;
@@ -123,6 +126,9 @@
 				sertSection.classList.toggle('is-hidden', !data.show_sertifikasi);
 				if (data.show_sertifikasi) {
 					sertContent.innerHTML = data.sertifikasi_html;
+					if (sertCountEl) {
+						sertCountEl.textContent = data.sertifikasi_total + ' Program';
+					}
 				}
 			}
 
@@ -130,6 +136,9 @@
 				nonSection.classList.toggle('is-hidden', !data.show_non_sertifikasi);
 				if (data.show_non_sertifikasi) {
 					nonContent.innerHTML = data.non_sertifikasi_html;
+					if (nonCountEl) {
+						nonCountEl.textContent = data.non_sertifikasi_total + ' Program';
+					}
 				}
 			}
 
@@ -173,6 +182,19 @@
 		state.page_non = 1;
 		fetchCatalog();
 	});
+
+	// Native clear ("x") button on <input type="search">.
+	if (searchInput) {
+		searchInput.addEventListener('search', () => {
+			const nextQuery = searchInput.value.trim();
+			if (nextQuery !== state.q) {
+				state.q = nextQuery;
+				state.page_sert = 1;
+				state.page_non = 1;
+				fetchCatalog();
+			}
+		});
+	}
 
 	// Filter dropdown change.
 	selects.forEach((select) => {
