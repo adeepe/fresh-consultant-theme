@@ -211,6 +211,14 @@ function fc_enqueue_assets() {
 			true
 		);
 	}
+
+	// Liquid Glass visual polish layer (loaded last for clean cascade without modifying behavior).
+	wp_enqueue_style(
+		'fc-glass',
+		FC_THEME_URI . '/assets/css/glass.css',
+		array( 'fc-animations' ),
+		FC_THEME_VERSION
+	);
 }
 add_action( 'wp_enqueue_scripts', 'fc_enqueue_assets' );
 

@@ -39,6 +39,7 @@ Custom WordPress theme murni (**PHP + Vanilla CSS + Vanilla JS**, tanpa plugin t
 - **Validasi Formulir Real-Time & Micro-Feedback**: validasi otomatis saat `blur`/`input` (format email, nomor HP 9–15 digit, field wajib), highlight border hijau `.is-valid` saat valid, efek horizontal **shake** `.is-shaking` pada kolom error, serta auto-focus ke field error pertama.
 - **Animasi Masuk & Scroll-Reveal**: hero entrance animation, *IntersectionObserver* scroll-reveal, stagger animasi kartu pelatihan, sweep loading bar saat AJAX filter bekerja, serta dukungan penuh `@media (prefers-reduced-motion: reduce)`.
 - **Transisi UI Halus**: transisi buka/tutup accordion kurikulum berbasis `CSS Grid` (`grid-template-rows: 0fr → 1fr`), transisi geser kanan/kiri antar-langkah wizard, animasi *stroke-draw* ikon centang sukses, **Reading Progress Bar** di halaman detail, dan tombol melayang **Back to Top**.
+- **Sentuhan Liquid Glass Modern (`assets/css/glass.css`)**: lapisan frosted translucency (`backdrop-filter: blur() saturate()`), highlight specular tipis pada sisi atas, serta border kaca halus pada sticky header, dropdown, sticky tabs, kartu di section berlatar tint, badge `Online/Offline`, modal, toast notifikasi, dan tombol Back-to-Top tanpa mengubah fungsi maupun struktur desain.
 
 ### 5. Halaman Navigasi Lengkap (Zero Dead Links)
 - **Tentang Kami (`/tentang-kami/`, `page-tentang-kami.php`)**: Profil perusahaan PT Fresh Galang Mandiri, statistik dampak, Visi & Misi, 4 keunggulan layanan, legalitas & akreditasi (ALPK3, ISO 9001:2015, ISO 45001:2018), serta CTA ke program pelatihan.
@@ -95,6 +96,7 @@ fresh-consultant-theme/
     │   ├── tokens.css
     │   ├── layout.css
     │   ├── animations.css
+    │   ├── glass.css
     │   ├── archive.css
     │   ├── single.css
     │   ├── registration.css
