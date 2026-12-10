@@ -197,7 +197,14 @@
 .fc-header__actions {
 	display: flex;
 	align-items: center;
-	gap: 14px;
+	gap: 12px;
+}
+
+.fc-header__cta {
+	height: 38px;
+	padding: 0 20px;
+	font-size: 13.5px;
+	font-weight: 600;
 }
 
 .fc-search-trigger {

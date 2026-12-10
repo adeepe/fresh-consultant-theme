@@ -95,12 +95,18 @@
 }
 
 .fc-search-input-wrap .fc-input {
-	padding: 13px 20px 13px 48px;
+	height: 48px;
+	padding: 0 20px 0 48px;
 	font-size: 14px;
+	background-color: #ffffff;
+	border-color: rgba(15, 23, 42, 0.12);
+	box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
 }
 
 .fc-search-row .fc-btn {
-	padding: 13px 28px;
+	height: 48px;
+	padding: 0 26px;
+	font-size: 14px;
 }
 
 .fc-filter-pills {
