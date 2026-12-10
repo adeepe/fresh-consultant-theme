@@ -1,0 +1,370 @@
+/**
+ * Multi-Step Registration Wizard Page Styles (Matches Design 1.3)
+ */
+
+.fc-registration-page {
+	background-color: var(--fc-bg-subtle);
+	padding: 64px 0 92px;
+	min-height: calc(100vh - 340px);
+}
+
+.fc-wizard-card {
+	max-width: 1120px;
+	margin-inline: auto;
+	background-color: #ffffff;
+	border-radius: var(--fc-radius-xl);
+	box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06);
+	border: 1px solid rgba(226, 232, 240, 0.7);
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: 356px minmax(0, 1fr);
+	min-height: 550px;
+}
+
+/* ==========================================================================
+   LEFT DARK NAVY VISUAL PANEL
+   ========================================================================== */
+.fc-wizard__aside {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	background: linear-gradient(180deg, #03112b 0%, #092252 46%, #0c2f72 100%);
+	color: #ffffff;
+	overflow: hidden;
+}
+
+.fc-wizard__aside-content {
+	position: relative;
+	z-index: 2;
+	padding: 36px 32px 12px;
+}
+
+.fc-wizard__aside-title {
+	font-size: 30px;
+	font-weight: 700;
+	line-height: 1.24;
+	letter-spacing: -0.02em;
+	color: #ffffff;
+	margin-bottom: 12px;
+}
+
+.fc-wizard__aside-subtitle {
+	font-size: 14px;
+	line-height: 1.55;
+	color: rgba(255, 255, 255, 0.86);
+}
+
+.fc-wizard__aside-media {
+	position: relative;
+	z-index: 1;
+	margin-top: auto;
+	width: 100%;
+	line-height: 0;
+}
+
+.fc-wizard__aside-media img {
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+	-webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 14%, #000000 100%);
+	mask-image: linear-gradient(to bottom, transparent 0%, #000000 14%, #000000 100%);
+}
+
+/* ==========================================================================
+   RIGHT STEPPER & FORM PANEL
+   ========================================================================== */
+.fc-wizard__main {
+	padding: 42px 44px 36px;
+	display: flex;
+	flex-direction: column;
+}
+
+.fc-wizard__heading {
+	font-size: clamp(20px, 2.2vw, 24px);
+	font-weight: 700;
+	color: var(--fc-text);
+	letter-spacing: -0.015em;
+	margin-bottom: 18px;
+}
+
+/* 3-Segment Emerald Progress Bar */
+.fc-wizard__progress {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 12px;
+	margin-bottom: 10px;
+}
+
+.fc-wizard__progress-bar {
+	height: 4px;
+	border-radius: var(--fc-radius-pill);
+	background-color: #e2e8f0;
+	transition: background-color 0.28s ease;
+}
+
+.fc-wizard__progress-bar.is-active,
+.fc-wizard__progress-bar.is-done {
+	background-color: var(--fc-success);
+}
+
+.fc-wizard__step-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 12.5px;
+	color: var(--fc-text-muted);
+	margin-bottom: 28px;
+}
+
+/* Form Steps */
+.fc-wizard__form {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+}
+
+.fc-wizard__step {
+	display: none;
+	flex: 1;
+	flex-direction: column;
+	animation: fc-fade-step 0.22s ease;
+}
+
+.fc-wizard__step.is-active {
+	display: flex;
+}
+
+@keyframes fc-fade-step {
+	from {
+		opacity: 0;
+		transform: translateY(6px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.fc-wizard__step-title {
+	font-size: 15.5px;
+	font-weight: 700;
+	color: var(--fc-primary);
+	padding-bottom: 12px;
+	margin-bottom: 22px;
+	border-bottom: 1px solid var(--fc-border);
+}
+
+.fc-wizard__row {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 18px;
+	margin-bottom: 18px;
+}
+
+.fc-wizard__row--single {
+	grid-template-columns: 1fr;
+}
+
+/* Select Arrow inside Pill */
+.fc-wizard__select-wrap {
+	position: relative;
+}
+
+.fc-wizard__select-wrap .fc-select {
+	appearance: none;
+	-webkit-appearance: none;
+	padding-right: 40px;
+	cursor: pointer;
+}
+
+.fc-wizard__select-chevron {
+	position: absolute;
+	right: 16px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 15px;
+	height: 15px;
+	color: var(--fc-text-secondary);
+	pointer-events: none;
+}
+
+/* Summary Preview Box in Step 3 */
+.fc-wizard__summary {
+	background-color: var(--fc-bg-card-tint);
+	border: 1px solid var(--fc-border);
+	border-radius: var(--fc-radius-md);
+	padding: 16px 18px;
+	margin-top: 6px;
+	margin-bottom: 20px;
+}
+
+.fc-wizard__summary-title {
+	font-size: 12.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--fc-primary);
+	margin-bottom: 10px;
+}
+
+.fc-wizard__summary-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px 18px;
+	font-size: 13px;
+}
+
+.fc-wizard__summary-label {
+	color: var(--fc-text-muted);
+	display: block;
+	font-size: 11.5px;
+}
+
+.fc-wizard__summary-val {
+	color: var(--fc-text);
+	font-weight: 600;
+	word-break: break-word;
+}
+
+/* Actions Footer */
+.fc-wizard__actions {
+	margin-top: auto;
+	padding-top: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.fc-wizard__actions--end {
+	justify-content: flex-end;
+}
+
+/* ==========================================================================
+   SUCCESS STATE
+   ========================================================================== */
+.fc-wizard__success {
+	display: none;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 20px 10px;
+}
+
+.fc-wizard__success.is-visible {
+	display: flex;
+}
+
+.fc-wizard__success-icon {
+	width: 64px;
+	height: 64px;
+	border-radius: 50%;
+	background-color: var(--fc-success-soft);
+	color: var(--fc-success);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 18px;
+}
+
+.fc-wizard__success-icon svg {
+	width: 34px;
+	height: 34px;
+}
+
+.fc-wizard__success-title {
+	font-size: 22px;
+	font-weight: 800;
+	color: var(--fc-text);
+	margin-bottom: 8px;
+}
+
+.fc-wizard__success-code {
+	display: inline-block;
+	padding: 5px 14px;
+	border-radius: var(--fc-radius-pill);
+	background-color: var(--fc-primary-soft);
+	color: var(--fc-primary);
+	font-size: 13px;
+	font-weight: 700;
+	margin-bottom: 14px;
+}
+
+.fc-wizard__success-desc {
+	font-size: 14px;
+	color: var(--fc-text-secondary);
+	max-width: 460px;
+	margin-bottom: 26px;
+}
+
+.fc-wizard__success-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+/* ==========================================================================
+   RESPONSIVE REGISTRATION WIZARD
+   ========================================================================== */
+@media (max-width: 960px) {
+	.fc-wizard-card {
+		grid-template-columns: 1fr;
+		min-height: auto;
+	}
+
+	.fc-wizard__aside {
+		flex-direction: row;
+		align-items: center;
+		min-height: 200px;
+	}
+
+	.fc-wizard__aside-content {
+		padding: 28px 24px;
+		flex: 1;
+	}
+
+	.fc-wizard__aside-media {
+		width: 210px;
+		flex-shrink: 0;
+		align-self: flex-end;
+	}
+
+	.fc-wizard__main {
+		padding: 32px 28px;
+	}
+}
+
+@media (max-width: 640px) {
+	.fc-registration-page {
+		padding: 32px 0 56px;
+	}
+
+	.fc-wizard__aside {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.fc-wizard__aside-media {
+		display: none;
+	}
+
+	.fc-wizard__aside-title {
+		font-size: 24px;
+	}
+
+	.fc-wizard__main {
+		padding: 26px 20px 28px;
+	}
+
+	.fc-wizard__row,
+	.fc-wizard__summary-grid {
+		grid-template-columns: 1fr;
+		gap: 14px;
+	}
+}
