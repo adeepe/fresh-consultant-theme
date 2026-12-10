@@ -199,10 +199,10 @@ $activities = array(
 					<p class="fc-cta-banner__desc"><?php esc_html_e( 'Jadwal, lokasi, dan studi kasus dapat disesuaikan sepenuhnya dengan kebutuhan operasional perusahaan Anda.', 'fresh-consultant' ); ?></p>
 				</div>
 				<div class="fc-cta-banner__actions">
-					<a href="<?php echo esc_url( $registration_url ); ?>" class="fc-btn fc-btn--white">
+					<a href="<?php echo esc_url( $registration_url ); ?>" class="fc-btn fc-btn--primary">
 						<?php esc_html_e( 'Ajukan In-House Training', 'fresh-consultant' ); ?>
 					</a>
-					<a href="<?php echo esc_url( $archive_url ); ?>" class="fc-btn fc-btn--ghost-white">
+					<a href="<?php echo esc_url( $archive_url ); ?>" class="fc-btn fc-btn--outline">
 						<?php esc_html_e( 'Lihat Katalog Program', 'fresh-consultant' ); ?>
 					</a>
 				</div>

@@ -213,10 +213,10 @@ $registration_url = fc_get_registration_page_url();
 					<p class="fc-cta-banner__desc"><?php esc_html_e( 'Jelajahi katalog program sertifikasi & non-sertifikasi kami atau jadwalkan konsultasi pelatihan in-house bersama tim Fresh Consultant.', 'fresh-consultant' ); ?></p>
 				</div>
 				<div class="fc-cta-banner__actions">
-					<a href="<?php echo esc_url( $archive_url ); ?>" class="fc-btn fc-btn--white">
+					<a href="<?php echo esc_url( $archive_url ); ?>" class="fc-btn fc-btn--primary">
 						<?php esc_html_e( 'Lihat Program Pelatihan', 'fresh-consultant' ); ?>
 					</a>
-					<a href="<?php echo esc_url( $registration_url ); ?>" class="fc-btn fc-btn--ghost-white">
+					<a href="<?php echo esc_url( $registration_url ); ?>" class="fc-btn fc-btn--outline">
 						<?php esc_html_e( 'Daftar Sekarang', 'fresh-consultant' ); ?>
 					</a>
 				</div>
