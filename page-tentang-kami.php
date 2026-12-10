@@ -172,8 +172,11 @@ $registration_url = fc_get_registration_page_url();
 
 			<div class="fc-cred-row">
 				<div class="fc-cred-card">
-					<div class="fc-cred-card__badge">
-						<img src="<?php echo esc_url( FC_THEME_URI . '/assets/images/badge-alpk3.svg' ); ?>" alt="ALPK3 Indonesia" width="132" height="38">
+					<div class="fc-cred-card__top">
+						<div class="fc-cred-card__badge">
+							<img src="<?php echo esc_url( FC_THEME_URI . '/assets/images/badge-alpk3.svg' ); ?>" alt="ALPK3 Indonesia" width="144" height="44">
+						</div>
+						<span class="fc-cred-card__pill"><?php esc_html_e( 'Terdaftar Resmi', 'fresh-consultant' ); ?></span>
 					</div>
 					<div>
 						<h3 class="fc-cred-card__title">ALPK3 Indonesia</h3>
@@ -182,8 +185,11 @@ $registration_url = fc_get_registration_page_url();
 				</div>
 
 				<div class="fc-cred-card">
-					<div class="fc-cred-card__badge">
-						<img src="<?php echo esc_url( FC_THEME_URI . '/assets/images/badge-iso-9001.svg' ); ?>" alt="ISO 9001:2015" width="38" height="38">
+					<div class="fc-cred-card__top">
+						<div class="fc-cred-card__badge">
+							<img src="<?php echo esc_url( FC_THEME_URI . '/assets/images/badge-iso-9001.svg' ); ?>" alt="ISO 9001:2015" width="44" height="44">
+						</div>
+						<span class="fc-cred-card__pill"><?php esc_html_e( 'Tersertifikasi', 'fresh-consultant' ); ?></span>
 					</div>
 					<div>
 						<h3 class="fc-cred-card__title">ISO 9001:2015</h3>
@@ -192,8 +198,11 @@ $registration_url = fc_get_registration_page_url();
 				</div>
 
 				<div class="fc-cred-card">
-					<div class="fc-cred-card__badge">
-						<img src="<?php echo esc_url( FC_THEME_URI . '/assets/images/badge-iso-45001.svg' ); ?>" alt="ISO 45001:2018" width="38" height="38">
+					<div class="fc-cred-card__top">
+						<div class="fc-cred-card__badge">
+							<img src="<?php echo esc_url( FC_THEME_URI . '/assets/images/badge-iso-45001.svg' ); ?>" alt="ISO 45001:2018" width="44" height="44">
+						</div>
+						<span class="fc-cred-card__pill"><?php esc_html_e( 'Tersertifikasi', 'fresh-consultant' ); ?></span>
 					</div>
 					<div>
 						<h3 class="fc-cred-card__title">ISO 45001:2018</h3>
@@ -213,10 +222,10 @@ $registration_url = fc_get_registration_page_url();
 					<p class="fc-cta-banner__desc"><?php esc_html_e( 'Jelajahi katalog program sertifikasi & non-sertifikasi kami atau jadwalkan konsultasi pelatihan in-house bersama tim Fresh Consultant.', 'fresh-consultant' ); ?></p>
 				</div>
 				<div class="fc-cta-banner__actions">
-					<a href="<?php echo esc_url( $archive_url ); ?>" class="fc-btn fc-btn--primary">
+					<a href="<?php echo esc_url( $archive_url ); ?>" class="fc-btn fc-btn--white">
 						<?php esc_html_e( 'Lihat Program Pelatihan', 'fresh-consultant' ); ?>
 					</a>
-					<a href="<?php echo esc_url( $registration_url ); ?>" class="fc-btn fc-btn--outline">
+					<a href="<?php echo esc_url( $registration_url ); ?>" class="fc-btn fc-btn--ghost-white">
 						<?php esc_html_e( 'Daftar Sekarang', 'fresh-consultant' ); ?>
 					</a>
 				</div>

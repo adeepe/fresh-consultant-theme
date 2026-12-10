@@ -220,7 +220,7 @@
 }
 
 .fc-cta-banner {
-	-webkit-backdrop-filter: blur(14px) saturate(150%);
-	backdrop-filter: blur(14px) saturate(150%);
-	box-shadow: 0 8px 26px rgba(15, 23, 42, 0.04);
+	box-shadow:
+		0 18px 42px rgba(3, 16, 38, 0.14),
+		inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }

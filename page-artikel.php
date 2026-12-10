@@ -197,10 +197,10 @@ $articles = array(
 					<p class="fc-cta-banner__desc"><?php esc_html_e( 'Konsultasikan kebutuhan pelatihan K3 atau sertifikasi ISO perusahaan Anda bersama tim Fresh Consultant.', 'fresh-consultant' ); ?></p>
 				</div>
 				<div class="fc-cta-banner__actions">
-					<a href="<?php echo esc_url( $archive_url ); ?>" class="fc-btn fc-btn--primary">
+					<a href="<?php echo esc_url( $archive_url ); ?>" class="fc-btn fc-btn--white">
 						<?php esc_html_e( 'Jelajahi Program', 'fresh-consultant' ); ?>
 					</a>
-					<a href="<?php echo esc_url( $registration_url ); ?>" class="fc-btn fc-btn--outline">
+					<a href="<?php echo esc_url( $registration_url ); ?>" class="fc-btn fc-btn--ghost-white">
 						<?php esc_html_e( 'Hubungi Konsultan', 'fresh-consultant' ); ?>
 					</a>
 				</div>
