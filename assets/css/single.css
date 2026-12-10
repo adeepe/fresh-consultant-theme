@@ -440,6 +440,18 @@
 	}
 
 	.admin-bar .fc-detail-tabs {
+		top: 100px;
+	}
+}
+
+@media (max-width: 782px) {
+	.admin-bar .fc-detail-tabs {
+		top: 114px;
+	}
+}
+
+@media (max-width: 600px) {
+	.admin-bar .fc-detail-tabs {
 		top: 68px;
 	}
 }

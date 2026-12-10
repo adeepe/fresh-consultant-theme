@@ -71,11 +71,13 @@
 	gap: 30px;
 }
 
-.fc-nav__item {
+.fc-nav__item,
+.fc-nav__list > li {
 	position: relative;
 }
 
-.fc-nav__link {
+.fc-nav__link,
+.fc-nav__list > li > a {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -85,21 +87,30 @@
 	transition: color var(--fc-transition), opacity var(--fc-transition);
 }
 
-.fc-header--transparent .fc-nav__link {
-	color: rgba(255, 255, 255, 0.92);
+.fc-header--transparent .fc-nav__link,
+.fc-header--transparent .fc-nav__list > li > a {
+	color: rgba(255, 255, 255, 0.9);
 }
 
-.fc-header--transparent .fc-nav__link:hover {
+.fc-header--transparent .fc-nav__link:hover,
+.fc-header--transparent .fc-nav__link.is-active,
+.fc-header--transparent .fc-nav__list > li > a:hover,
+.fc-header--transparent .fc-nav__list > li.current-menu-item > a {
 	color: #ffffff;
+	font-weight: 600;
 }
 
-.fc-header--light .fc-nav__link {
+.fc-header--light .fc-nav__link,
+.fc-header--light .fc-nav__list > li > a {
 	color: var(--fc-text);
 }
 
 .fc-header--light .fc-nav__link:hover,
-.fc-header--light .fc-nav__link.is-active {
+.fc-header--light .fc-nav__link.is-active,
+.fc-header--light .fc-nav__list > li > a:hover,
+.fc-header--light .fc-nav__list > li.current-menu-item > a {
 	color: var(--fc-primary);
+	font-weight: 600;
 }
 
 .fc-nav__chevron {
@@ -113,8 +124,9 @@
 	transform: rotate(180deg);
 }
 
-/* Dropdown */
-.fc-nav__dropdown {
+/* Dropdown (supports both theme fallback markup and WP wp_nav_menu .sub-menu) */
+.fc-nav__dropdown,
+.fc-nav__list .sub-menu {
 	position: absolute;
 	top: calc(100% + 8px);
 	left: -12px;
@@ -133,13 +145,16 @@
 
 .fc-nav__item--has-dropdown:hover .fc-nav__dropdown,
 .fc-nav__item--has-dropdown:focus-within .fc-nav__dropdown,
-.fc-nav__item--has-dropdown.is-open .fc-nav__dropdown {
+.fc-nav__item--has-dropdown.is-open .fc-nav__dropdown,
+.fc-nav__list .menu-item-has-children:hover > .sub-menu,
+.fc-nav__list .menu-item-has-children:focus-within > .sub-menu {
 	opacity: 1;
 	visibility: visible;
 	transform: translateY(0);
 }
 
-.fc-nav__dropdown a {
+.fc-nav__dropdown a,
+.fc-nav__list .sub-menu a {
 	display: block;
 	padding: 9px 14px;
 	border-radius: var(--fc-radius-sm);
@@ -148,7 +163,8 @@
 	color: var(--fc-text);
 }
 
-.fc-nav__dropdown a:hover {
+.fc-nav__dropdown a:hover,
+.fc-nav__list .sub-menu a:hover {
 	background-color: var(--fc-primary-soft);
 	color: var(--fc-primary);
 }

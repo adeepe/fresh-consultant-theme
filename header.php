@@ -27,6 +27,10 @@ $registration_url = fc_get_registration_page_url();
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
+<a class="sr-only fc-skip-link" href="#primary">
+	<?php esc_html_e( 'Langsung ke konten utama', 'fresh-consultant' ); ?>
+</a>
+
 <header class="fc-header <?php echo esc_attr( $header_variant ); ?>">
 	<div class="fc-container fc-header__inner">
 		<div class="fc-header__left">

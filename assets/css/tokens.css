@@ -189,6 +189,26 @@ p {
 	border: 0;
 }
 
+.fc-skip-link:focus {
+	position: fixed;
+	top: 14px;
+	left: 14px;
+	width: auto;
+	height: auto;
+	padding: 10px 18px;
+	margin: 0;
+	overflow: visible;
+	clip: auto;
+	white-space: normal;
+	background-color: var(--fc-primary);
+	color: #ffffff;
+	font-size: 13.5px;
+	font-weight: 600;
+	border-radius: var(--fc-radius-pill);
+	box-shadow: var(--fc-shadow-modal);
+	z-index: 200;
+}
+
 :focus-visible {
 	outline: 2px solid var(--fc-primary);
 	outline-offset: 2px;
@@ -312,6 +332,14 @@ p {
 	.admin-bar .fc-header--transparent,
 	.admin-bar .fc-header--light {
 		top: 46px;
+	}
+}
+
+@media (max-width: 600px) {
+	/* WordPress admin bar scrolls out of view below 600px */
+	.admin-bar .fc-header--transparent.is-scrolled,
+	.admin-bar .fc-header--light.is-scrolled {
+		top: 0;
 	}
 }
 

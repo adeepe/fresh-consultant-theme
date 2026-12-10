@@ -246,10 +246,14 @@ function fc_fallback_primary_menu() {
 	$registration_url = fc_get_registration_page_url();
 	$sertifikasi_url  = add_query_arg( 'sertifikasi', 'sertifikasi', $archive_url );
 	$non_sert_url     = add_query_arg( 'sertifikasi', 'non-sertifikasi', $archive_url );
+
+	$is_home         = is_front_page() || is_home();
+	$is_pelatihan    = is_post_type_archive( 'pelatihan' ) || is_singular( 'pelatihan' ) || is_tax( array( 'kategori_pelatihan', 'metode_pelatihan', 'jenis_sertifikasi', 'lokasi_pelatihan' ) );
+	$is_registration = is_page_template( 'page-pendaftaran.php' ) || is_page( 'pendaftaran-pelatihan' );
 	?>
 	<ul class="fc-nav__list">
 		<li class="fc-nav__item">
-			<a class="fc-nav__link" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<a class="fc-nav__link<?php echo $is_home ? ' is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>"<?php echo $is_home ? ' aria-current="page"' : ''; ?>>
 				<?php esc_html_e( 'Beranda', 'fresh-consultant' ); ?>
 			</a>
 		</li>
@@ -259,7 +263,7 @@ function fc_fallback_primary_menu() {
 			</a>
 		</li>
 		<li class="fc-nav__item fc-nav__item--has-dropdown">
-			<button type="button" class="fc-nav__link fc-nav__dropdown-toggle" aria-expanded="false">
+			<button type="button" class="fc-nav__link fc-nav__dropdown-toggle<?php echo ( $is_pelatihan || $is_home ) ? ' is-active' : ''; ?>" aria-expanded="false">
 				<span><?php esc_html_e( 'Pelatihan', 'fresh-consultant' ); ?></span>
 				<?php echo fc_icon( 'chevron-down', 'fc-nav__chevron' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</button>
@@ -289,7 +293,7 @@ function fc_fallback_primary_menu() {
 			</a>
 		</li>
 		<li class="fc-nav__item">
-			<a class="fc-nav__link" href="<?php echo esc_url( $registration_url ); ?>">
+			<a class="fc-nav__link<?php echo $is_registration ? ' is-active' : ''; ?>" href="<?php echo esc_url( $registration_url ); ?>"<?php echo $is_registration ? ' aria-current="page"' : ''; ?>>
 				<?php esc_html_e( 'Kontak', 'fresh-consultant' ); ?>
 			</a>
 		</li>
