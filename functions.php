@@ -59,10 +59,10 @@ add_action( 'after_setup_theme', 'fc_theme_setup' );
  * Enqueue Google Fonts, modular CSS, and vanilla JS assets.
  */
 function fc_enqueue_assets() {
-	// Typography: Plus Jakarta Sans.
+	// Typography: Inter (crisp neutral sans-serif matching design mockups).
 	wp_enqueue_style(
 		'fc-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap',
+		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap',
 		array(),
 		null
 	);
