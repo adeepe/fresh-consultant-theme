@@ -8,7 +8,7 @@ Custom WordPress theme murni (**PHP + Vanilla CSS + Vanilla JS**, tanpa plugin t
 
 ### 1. Halaman Program Pelatihan (`front-page.php`, `archive-pelatihan.php`, `taxonomy.php`)
 *Referensi: `assets/images/Design1.1.png`*
-- **Transparent Overlay Header** yang bertransisi menjadi solid frosted navy saat di-scroll + modal pencarian cepat & mobile navigation drawer.
+- **Unified Sticky Liquid Glass Header** dengan logo berwarna (`logo_color.svg`), indikator tab aktif tunggal, modal pencarian cepat, dan mobile navigation drawer.
 - **Hero Banner** dengan aksen garis vertikal biru dan gradien overlay agar teks kontras.
 - **Live Search & 5 Filter Dropdown** (`Kategori`, `Metode`, `Sertifikasi`, `Lokasi`, `Urutkan`) berbasis **WordPress AJAX** (`fc_filter_pelatihan`) dengan sinkronisasi URL query parameter (`history.replaceState`) dan progressive fallback non-JS.
 - **Dual Catalog Section**:
@@ -181,8 +181,10 @@ Sesuai ketentuan pengerjaan, berikut rincian penggunaan bantuan AI dan penyesuai
   - Merancang alur lengkap **Langkah 2 (Data Kontak & PIC)** dan **Langkah 3 (Preferensi Jadwal & Ringkasan Konfirmasi)** pada wizard pendaftaran karena referensi hanya menampilkan Langkah 1.
   - Mengonversi logo CorelDRAW (`UTF-16`) menjadi versi putih `UTF-8` (`logo_white.svg`) agar tampil tajam di hero gelap & footer.
 - **Integrasi alur antar-halaman & pengujian lokal**:
-  - **Menyeragamkan header & logo di seluruh halaman**: mengubah seluruh halaman agar konsisten memakai sticky white header dengan `logo_color.svg` (tidak lagi berganti-ganti putih/berwarna saat pindah tab) serta merapikan indikator tab aktif tunggal dengan garis bawah animasi tanpa layout shift.
+  - **Menyeragamkan header & logo di seluruh halaman**: mengubah seluruh halaman agar konsisten memakai sticky liquid glass header dengan `logo_color.svg` (tidak lagi berganti-ganti putih/berwarna saat pindah tab) serta merapikan indikator tab aktif tunggal dengan garis bawah animasi tanpa layout shift.
+  - **Menyeragamkan visual hero di seluruh tab navigasi**: menyelaraskan hero `Tentang Kami`, `Artikel`, dan `Aktivitas` agar identik dengan Beranda (foto latar K3, scrim navy gelap, garis aksen vertikal biru, tinggi seragam `410px`).
   - **Transisi perpindahan tab yang lebih mulus**: menambahkan CSS Cross-Document View Transitions (`@view-transition`), menjaga header tetap stabil saat konten utama cross-fade, dilengkapi top route progress bar dan hover-prefetch.
+  - **Penyempurnaan tipografi, tombol, & Liquid Glass**: mengganti font utama ke `Inter` agar huruf heading lebih bersih/proporsional, menyederhanakan tombol `Hubungi Kami` & `Cari Pelatihan` menjadi flat-modern yang sejajar presisi (`38px`/`48px`), merapikan badge `Online/Offline`, serta memindahkan kartu statistik `Tentang Kami` ke strip biru lembut (`fc-stats-strip`) agar bebas garis potong dua warna dan tinggi hero tetap seragam.
   - Memperbaiki header deklarasi XML pada `assets/images/logo_color.svg` (`UTF-16` → `UTF-8`) agar logo ter-render konsisten di Safari dan Firefox.
   - Menyesuaikan offset sticky header & anchor tabs untuk `.admin-bar` pada breakpoint desktop, tablet, dan mobile (`<= 920px`, `<= 782px`, `<= 600px`).
   - Memperbaiki inisialisasi state pagination dari query URL (`page_sert`/`page_non`), menambahkan listener clear search, serta menampilkan badge jumlah program per section.
