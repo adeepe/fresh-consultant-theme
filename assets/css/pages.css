@@ -8,14 +8,14 @@
    ========================================================================== */
 .fc-page-hero {
 	position: relative;
-	min-height: 410px;
+	height: 410px;
 	display: flex;
 	align-items: center;
 	background-color: var(--fc-navy);
 	background-size: cover;
 	background-position: center 26%;
 	color: #ffffff;
-	padding: 84px 0 88px;
+	padding: 56px 0;
 	overflow: hidden;
 }
 
@@ -51,7 +51,7 @@
 	display: flex;
 	align-items: stretch;
 	gap: 18px;
-	margin-bottom: 16px;
+	margin-bottom: 12px;
 }
 
 .fc-page-hero__accent {
@@ -64,7 +64,7 @@
 }
 
 .fc-page-hero__title {
-	font-size: clamp(28px, 3.6vw, 42px);
+	font-size: clamp(26px, 3.2vw, 38px);
 	font-weight: 700;
 	line-height: 1.24;
 	letter-spacing: -0.02em;
@@ -73,10 +73,10 @@
 }
 
 .fc-page-hero__desc {
-	font-size: 15px;
-	line-height: 1.7;
+	font-size: 14.5px;
+	line-height: 1.65;
 	color: rgba(255, 255, 255, 0.84);
-	max-width: 660px;
+	max-width: 640px;
 	padding-left: 23px;
 	animation: fc-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
 }
@@ -672,8 +672,9 @@
 
 @media (max-width: 680px) {
 	.fc-page-hero {
-		min-height: 320px;
-		padding: 64px 0 64px;
+		height: auto;
+		min-height: 300px;
+		padding: 56px 0;
 	}
 
 	.fc-page-hero__desc {

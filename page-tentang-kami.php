@@ -27,7 +27,7 @@ $registration_url = fc_get_registration_page_url();
 				<div class="fc-page-hero__heading-wrap">
 					<span class="fc-page-hero__accent" aria-hidden="true"></span>
 					<h1 class="fc-page-hero__title">
-						<?php esc_html_e( 'Mitra Strategis Pembinaan K3 & Pengembangan Kompetensi Profesional', 'fresh-consultant' ); ?>
+						<?php echo wp_kses( __( 'Mitra Pembinaan K3 &<br>Kompetensi Profesional', 'fresh-consultant' ), array( 'br' => array() ) ); ?>
 					</h1>
 				</div>
 				<p class="fc-page-hero__desc">
