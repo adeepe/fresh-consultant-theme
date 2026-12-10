@@ -1,0 +1,17 @@
+/*
+Theme Name: Fresh Consultant Theme
+Theme URI: https://github.com/adeepe/fresh-consultant-theme
+Author: Ade Pengalasan
+Author URI: https://github.com/adeepe
+Description: Custom WordPress theme untuk PT Fresh Galang Mandiri (Fresh Consultant) — mencakup katalog Program Pelatihan (Sertifikasi & Non Sertifikasi) dengan live filter & pagination AJAX, halaman Detail Pelatihan dengan kurikulum accordion & sidebar form, serta formulir Pendaftaran Pelatihan multi-step 3 langkah berbasis native WordPress CPT & Meta Boxes.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: fresh-consultant
+Tags: corporate, training, education, custom-post-type, responsive-layout
+*/
+
+/* Base theme stylesheet — modular stylesheets are enqueued via functions.php */
